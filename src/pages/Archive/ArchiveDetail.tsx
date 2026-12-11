@@ -34,7 +34,7 @@ export function ArchiveDetail() {
   }
 
   return (
-    <main className={`${styles.page} archive-page`}>
+    <main className={`${styles.page} page-enter`}>
       <section className={styles.content}>
         <ArchiveBackLink className={styles.back} to="/archive">목록으로 돌아가기</ArchiveBackLink>
         {!id ? <p>잘못된 접근입니다.</p> : isPending ? <p>불러오는 중입니다.</p> : isError ? <p role="alert">글을 불러오지 못했습니다.</p> : !post ? <p>존재하지 않거나 삭제된 글입니다.</p> : (

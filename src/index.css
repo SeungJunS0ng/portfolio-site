@@ -155,11 +155,11 @@ ol {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .archive-page {
-    animation: archive-page-enter 220ms ease-out;
+  .page-enter {
+    animation: page-enter 220ms ease-out;
   }
 
-  @keyframes archive-page-enter {
+  @keyframes page-enter {
     from { opacity: 0.45; translate: 0 5px; }
     to { opacity: 1; translate: 0 0; }
   }

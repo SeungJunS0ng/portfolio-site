@@ -15,7 +15,7 @@ export function Home() {
 
   return (
     <div className={styles.page}>
-      <main data-smooth-scroll={smoothScroll || undefined}>
+      <main className="page-enter" data-smooth-scroll={smoothScroll || undefined}>
         <About />
         <Projects />
         <Skills />
