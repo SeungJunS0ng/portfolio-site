@@ -12,7 +12,7 @@ export const skillGroups = [
   {
     category: "배포·운영",
     tools: ["Docker Compose", "Jenkins", "Nginx", "AWS EC2", "Amazon RDS", "GCP"],
-    usage: "ERP에서는 새 버전을 확인한 뒤 트래픽을 전환하는 배포 환경을 구성했고, FleaFlea 서버는 AWS에서 GCP로 이전했습니다.",
+    usage: "지인 간 거래 서비스 플리플리의 서버를 AWS에서 구글 클라우드로 옮겼습니다.",
   },
   {
     category: "성능 검증",
