@@ -2,7 +2,7 @@ import styles from "./Contact.module.css";
 
 export function Contact() {
   return (
-    <section id="contact" className={`section ${styles.section}`}>
+    <section id="contact" className="section">
       <p className="section-label">05 / CONTACT</p>
 
       <h2>연락처</h2>

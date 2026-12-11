@@ -61,8 +61,8 @@ body {
 }
 
 .section {
-  padding: 6rem 3rem;
-  border-top: 2px solid var(--gray-900);
+  padding: 3.5rem 3rem;
+  border-top: 1px solid var(--gray-300);
 }
 
 .section-label {
@@ -157,7 +157,7 @@ ol {
   }
 
   .section {
-    padding: 4rem 1.5rem;
+    padding: 2.75rem 1.5rem;
   }
 
   .route-loading {
@@ -167,7 +167,7 @@ ol {
 
 @media (max-width: 480px) {
   .section {
-    padding: 3.5rem 1.25rem;
+    padding: 2.5rem 1.25rem;
   }
 
   h2 {

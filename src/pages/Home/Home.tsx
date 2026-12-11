@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Footer } from "../../components/common/Footer/Footer";
-import { FloatingContact } from "../../components/common/FloatingContact/FloatingContact";
 import { TopButton } from "../../components/common/TopButton/TopButton";
 import { scrollToSection } from "../../utils/scrollToSection";
 import { About } from "./sections/About/About";
@@ -26,7 +25,6 @@ export function Home() {
         <Contact />
       </main>
       <Footer />
-      <FloatingContact />
       <TopButton />
     </div>
   );
