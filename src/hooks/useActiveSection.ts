@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import { sectionScrollOffset } from "../utils/scrollToSection";
+
 export function useActiveSection(sectionIds: string[], enabled: boolean) {
   const [activeSection, setActiveSection] = useState(sectionIds[0] ?? "");
 
@@ -12,7 +14,7 @@ export function useActiveSection(sectionIds: string[], enabled: boolean) {
 
     const lastSection = sections.at(-1);
     const updateActiveSection = () => {
-      const activationLine = window.innerHeight * 0.35;
+      const activationLine = sectionScrollOffset() + 1;
       const atBottom = window.scrollY > 0 &&
         window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
       // A short final section can reach the end of the page before crossing the activation line.
