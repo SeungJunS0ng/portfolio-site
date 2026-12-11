@@ -8,12 +8,6 @@ export function About() {
         <p className="section-label">01 / ABOUT</p>
         <h1 className={styles.sectionTitle}>송승준 · 백엔드 개발자</h1>
         <div className={styles.introduction}>
-          <p className={styles.introLead}>
-            거래와 채팅, 실시간 장비 모니터링에 필요한 서버를 만들었습니다.
-          </p>
-          <p className={styles.introDescription}>
-            Java와 Spring Boot를 주로 씁니다. 플리플리에서는 보낸 메시지가 상대방 화면에 도착하는지, 마중에서는 백업한 데이터로 픽업 정보를 다시 읽을 수 있는지 직접 시험했습니다.
-          </p>
           <p>
             <a className={styles.archiveLink} href="#projects">프로젝트 보기 ↓</a>
           </p>
