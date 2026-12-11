@@ -9,12 +9,13 @@ export function About() {
         <h1 className={styles.sectionTitle}>송승준 · 백엔드 개발자</h1>
         <div className={styles.introduction}>
           <p className={styles.introLead}>
-            같은 마켓을 두 사람이 동시에 수정하면 누구의 변경이 남을까요?
+            Java와 Spring Boot로 웹 서비스의 백엔드를 개발합니다.
           </p>
           <p className={styles.introDescription}>
-            FleaFlea에서 동시에 보낸 두 요청이 모두 성공해도 한쪽 변경이 사라지는 문제를 재현했습니다. 락 구성을 바꿔가며 저장된 값과 응답 시간을 함께 확인했습니다.
+            친구끼리 물건을 거래하는 서비스에서 마켓과 채팅을 만들었고, 산업 장비의 센서 데이터를 실시간으로 보여주는 대시보드를 개발했습니다.
           </p>
-          <p><a className={styles.archiveLink} href="#fleaflea">FleaFlea 실험 결과 보기 ↓</a>
+          <p>
+            <a className={styles.archiveLink} href="#projects">프로젝트 보기 ↓</a>
           </p>
         </div>
         <dl className={styles.profileDetails}>
