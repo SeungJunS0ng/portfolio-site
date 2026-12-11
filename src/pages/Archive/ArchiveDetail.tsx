@@ -22,6 +22,12 @@ export function ArchiveDetail() {
   const action = useArchiveAction();
   const [adminAction, setAdminAction] = useState<AdminAction | null>(null);
 
+  const backLink = (
+    <ArchiveBackLink className={styles.back} to={fromProject ? "/" : "/archive"}>
+      {fromProject ? "프로젝트로 돌아가기" : "목록으로 돌아가기"}
+    </ArchiveBackLink>
+  );
+
   function handleAdminAction() {
     if (!post || !adminAction) return;
     const password = window.prompt("관리자 비밀번호를 입력하세요.");
@@ -37,9 +43,7 @@ export function ArchiveDetail() {
   return (
     <main className={`${styles.page} page-enter`}>
       <section className={styles.content}>
-        <ArchiveBackLink className={styles.back} to={fromProject ? "/" : "/archive"}>
-          {fromProject ? "프로젝트로 돌아가기" : "목록으로 돌아가기"}
-        </ArchiveBackLink>
+        {backLink}
         {!id ? <p>잘못된 접근입니다.</p> : isPending ? <p>불러오는 중입니다.</p> : isError ? <p role="alert">글을 불러오지 못했습니다.</p> : !post ? <p>존재하지 않거나 삭제된 글입니다.</p> : (
           <>
             <article className={styles.post}>
@@ -72,6 +76,7 @@ export function ArchiveDetail() {
                 <ul>{post.tags.map((tag) => <li key={tag}>#{tag}</li>)}</ul>
                 <time dateTime={post.created_at}>작성일 {new Date(post.created_at).toLocaleDateString("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Seoul" })}</time>
               </footer>
+              {backLink}
             </article>
             <section className={styles.comments}>
               <h2>답변 {comments.length}</h2>
