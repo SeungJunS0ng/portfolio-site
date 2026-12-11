@@ -10,7 +10,6 @@
 .stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
 .stack li { padding: 0.25rem 0.5rem; color: var(--blue-900); background: var(--blue-100); border-radius: var(--radius-sm); font: var(--font-small); }
 .result { margin-top: 1rem; padding: 1rem; border-left: 3px solid var(--blue-700); background: var(--blue-100); border-radius: var(--radius-sm); }
-.ongoing { margin-top: 0.75rem; }
 .links { display: flex; flex-wrap: wrap; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--gray-500); font: var(--font-small); font-weight: 700; }
 .card a { text-decoration: underline; text-underline-offset: 0.25rem; }
 @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }

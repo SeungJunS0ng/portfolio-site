@@ -23,7 +23,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <li key={highlight}>{highlight}</li>
           ))}
         </ul>
-        {project.status && <p className={styles.ongoing}>{project.status}</p>}
         <ul className={styles.stack}>
           {project.stack.map((item) => (
             <li key={item}>{item}</li>

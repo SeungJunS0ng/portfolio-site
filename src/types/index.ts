@@ -17,7 +17,6 @@ export type Project = {
   link?: string;
   demo?: string;
   records?: { title: string; url: string }[];
-  status?: string;
   highlights: string[];
   image?: string;
 };
