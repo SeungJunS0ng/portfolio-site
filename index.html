@@ -12,7 +12,14 @@
     <title>송승준 | Backend Developer</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="initial-loading" style="max-width:64rem;margin:10vh auto;padding:1.5rem;font:1rem/1.6 system-ui;color:#49536a">
+        <p role="status">화면을 불러오는 중입니다.</p>
+        <div aria-hidden="true" style="width:40%;height:1.6rem;background:#e5eaf3;border-radius:.4rem"></div>
+        <div aria-hidden="true" style="margin:1rem 0;height:7rem;background:#f0f3f8;border-radius:.75rem"></div>
+        <a href="">다시 불러오기</a>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

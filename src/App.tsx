@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useLayoutEffect } from "react";
+import { Component, type ReactNode, lazy, Suspense, useCallback, useLayoutEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   BrowserRouter,
@@ -10,7 +10,6 @@ import {
 import { Header } from "./components/common/Header/Header";
 import { navigation } from "./data/navigation";
 import { useActiveSection } from "./hooks/useActiveSection";
-import { archivePostsQueryOptions } from "./hooks/useArchivePosts";
 import { Home } from "./pages/Home/Home";
 import { scrollToSection } from "./utils/scrollToSection";
 
@@ -26,6 +25,24 @@ const ArchiveEdit = lazy(() =>
 const ArchiveWrite = lazy(() =>
   import("./pages/Archive/ArchiveWrite").then(({ ArchiveWrite: Page }) => ({ default: Page })),
 );
+
+class RouteErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (this.state.failed) {
+      return <main className="route-loading" role="alert">
+        <p>화면을 불러오지 못했습니다.</p>
+        <button onClick={() => window.location.reload()}>다시 불러오기</button>
+      </main>;
+    }
+    return this.props.children;
+  }
+}
 
 function ArchiveLoadingFallback() {
   return (
@@ -56,8 +73,12 @@ function AppLayout() {
   const prefetchArchive = useCallback((id: string) => {
     if (id !== "archive") return;
 
-    void import("./pages/Archive/Archive");
-    void queryClient.prefetchInfiniteQuery(archivePostsQueryOptions(null));
+    // Navigation has its own error state if this optional prefetch fails.
+    void Promise.all([
+      import("./pages/Archive/Archive"),
+      import("./hooks/useArchivePosts").then(({ archivePostsQueryOptions }) =>
+        queryClient.prefetchInfiniteQuery(archivePostsQueryOptions(null))),
+    ]).catch(() => {});
   }, [queryClient]);
 
   const handleNavigate = useCallback(
@@ -86,15 +107,17 @@ function AppLayout() {
         onNavigate={handleNavigate}
         onNavigateIntent={prefetchArchive}
       />
-      <Suspense fallback={<ArchiveLoadingFallback />}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/archive" element={<Archive />} />
-          <Route path="/archive/new" element={<ArchiveWrite />} />
-          <Route path="/archive/:id" element={<ArchiveDetail />} />
-          <Route path="/archive/:id/edit" element={<ArchiveEdit />} />
-        </Routes>
-      </Suspense>
+      <RouteErrorBoundary key={location.pathname}>
+        <Suspense fallback={<ArchiveLoadingFallback />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/archive" element={<Archive />} />
+            <Route path="/archive/new" element={<ArchiveWrite />} />
+            <Route path="/archive/:id" element={<ArchiveDetail />} />
+            <Route path="/archive/:id/edit" element={<ArchiveEdit />} />
+          </Routes>
+        </Suspense>
+      </RouteErrorBoundary>
     </>
   );
 }

@@ -10,7 +10,6 @@ export const skillGroups = [
   {
     category: "배포·운영",
     tools: ["Docker Compose", "Jenkins", "Nginx", "AWS EC2", "Amazon RDS", "GCP"],
-    usage: "지인 간 거래 서비스 플리플리의 서버를 AWS에서 구글 클라우드로 옮겼습니다.",
   },
   {
     category: "성능 검증",

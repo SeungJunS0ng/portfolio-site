@@ -12,6 +12,7 @@ export type Project = {
   description: string;
   period: string;
   role: string;
+  experience: string;
   stack: string[];
   link?: string;
   demo?: string;

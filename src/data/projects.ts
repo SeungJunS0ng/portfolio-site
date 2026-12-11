@@ -15,6 +15,7 @@ export const projects: Project[] = [
     description: "팔거나 빌려줄 물건을 올리고, 링크로 친구를 초대해 작은 장터를 여는 서비스입니다.",
     period: "2026. 09 — 2026. 11",
     role: "상품 등록·장터 관리·1:1 채팅 개발",
+    experience: "친구를 초대해 장터를 열고 상품을 등록하는 기능의 서버를 개발했습니다. 구매자와 판매자가 서로 다른 서버에 연결돼 있어도 1:1 메시지를 주고받을 수 있게 했습니다.",
     stack: ["Java", "Spring Boot", "JPA", "QueryDSL", "PostgreSQL", "Redis", "WebSocket", "k6", "AWS", "GCP"],
     link: "https://github.com/hyundai-autoever-team3/fleaflea-backend",
     records: fleaRecords.map(({ title, page }) => ({ title, url: fleaWiki + "/" + page })),
@@ -31,6 +32,7 @@ export const projects: Project[] = [
     description: "여러 장비의 작동 상태와 센서 측정값을 한 화면에서 확인하는 서비스입니다.",
     period: "2026. 03 — 2026. 06",
     role: "장비 데이터 수집·저장 및 서버 배포",
+    experience: "산업 장비의 센서 측정값을 수집하고 저장하는 서버를 개발해 배포했습니다. 대시보드를 열면 최근 측정값이 먼저 보이고, 새 값이 들어올 때마다 화면이 갱신되도록 했습니다.",
     stack: ["Java", "Spring Boot", "JPA", "PostgreSQL", "Redis", "MQTT"],
     link: "https://github.com/SeungJunS0ng/DashBoard/tree/develop",
     highlights: [
@@ -46,6 +48,7 @@ export const projects: Project[] = [
     description: "기기에서 수집한 배터리 데이터를 서버로 보내고, 분석한 배터리 건강 상태를 보여주는 안드로이드 앱입니다.",
     period: "2026. 03 — 2026. 06",
     role: "배터리 측정·전송 및 결과 화면 개발",
+    experience: "안드로이드 앱에서 배터리 측정값을 수집해 서버로 보내고 진단 결과를 보여주는 기능을 개발했습니다. 실시간 연결로 결과가 도착하지 않으면 앱이 서버에 다시 요청하도록 했습니다.",
     stack: ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "AWS IoT MQTT"],
     highlights: [
       "안드로이드에서 읽은 배터리 측정값을 서버로 전송했습니다.",

@@ -13,7 +13,7 @@ export function Experience() {
             <time>{project.period}</time>
             <div>
               <h3><a className={styles.projectLink} href={"#" + project.id}>{project.title}</a></h3>
-              <p>{project.role}</p>
+              <p>{project.experience}</p>
             </div>
           </article>
         ))}
