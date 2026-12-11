@@ -57,7 +57,7 @@ export function Archive() {
       <section className={styles.content}>
         <p className="section-label">06 / ARCHIVE</p>
         <div className={styles.titleRow}>
-          <h1>Archive</h1>
+          <h1>개발 기록</h1>
         </div>
 
         <div
@@ -93,7 +93,7 @@ export function Archive() {
 
         {isError && (
           <p role="alert">
-            추가 글 목록을 불러오지 못했습니다. <button type="button" onClick={() => void refetch()}>다시 불러오기</button>
+            글 목록을 불러오지 못했습니다. <button type="button" onClick={() => void refetch()}>다시 불러오기</button>
           </p>
         )}
 

@@ -1,21 +1,11 @@
 import styles from "./Contact.module.css";
-import { Link } from "react-router-dom";
 
 export function Contact() {
   return (
     <section id="contact" className={`section ${styles.section}`}>
       <p className="section-label">05 / CONTACT</p>
 
-      <h2>새로운 기회와 협업을 기다립니다.</h2>
-      <p className={styles.description}>
-        프로젝트와 개발에 관한 제안을 기다리고 있어요. 편한 방법으로
-        연락해주세요.
-      </p>
-      <Link to="/archive" className={styles.archiveLink}>
-        <strong>Archive</strong>
-        <span>개발 기록 보러가기</span>
-        <span aria-hidden="true">↗</span>
-      </Link>
+      <h2>연락처</h2>
 
       <div className={styles.cards}>
         <a
@@ -31,7 +21,6 @@ export function Contact() {
           </span>
           <span className={styles.label}>GitHub</span>
           <strong className={styles.value}>github.com/SeungJunS0ng</strong>
-          <span className={styles.caption}>프로젝트와 코드를 확인해보세요</span>
         </a>
 
         <a className={styles.card} href="tel:01062410923">
@@ -49,7 +38,6 @@ export function Contact() {
           </span>
           <span className={styles.label}>Phone</span>
           <strong className={styles.value}>010-6241-0923</strong>
-          <span className={styles.caption}>편하게 전화나 문자 남겨주세요</span>
         </a>
 
         <a className={styles.card} href="mailto:john091122@naver.com">
@@ -68,11 +56,9 @@ export function Contact() {
           </span>
           <span className={styles.label}>Email</span>
           <strong className={styles.value}>john091122@naver.com</strong>
-          <span className={styles.caption}>확인 후 빠르게 답변드릴게요</span>
         </a>
       </div>
 
-      <p className={styles.message}>언제든 편하게 연락주세요 :)</p>
     </section>
   );
 }

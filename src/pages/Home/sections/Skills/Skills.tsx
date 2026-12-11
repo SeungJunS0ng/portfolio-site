@@ -14,7 +14,7 @@ export function Skills() {
               <ul className={styles.tags}>
                 {tools.map((tool) => <li key={tool}>{tool}</li>)}
               </ul>
-              <p className={styles.usage}>{usage}</p>
+              {usage && <p className={styles.usage}>{usage}</p>}
             </div>
           </div>
         ))}

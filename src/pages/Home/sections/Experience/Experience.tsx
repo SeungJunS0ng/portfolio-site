@@ -1,4 +1,4 @@
-import { experience } from "../../../../data/experience";
+import { projects } from "../../../../data/projects";
 import styles from "./Experience.module.css";
 
 export function Experience() {
@@ -6,30 +6,14 @@ export function Experience() {
   return (
     <section id="experience" className="section">
       <p className="section-label">04 / EXPERIENCE</p>
-      <h2>
-        데이터를 흐르게 만들고,
-        <br />
-        운영 상태까지 확인합니다.
-      </h2>
+      <h2>프로젝트별 참여 기간과 역할</h2>
       <div className={styles.timeline}>
-        {experience.map((item) => (
-          <article className={styles.item} key={`${item.period}-${item.role}`}>
-            <time>{item.period}</time>
+        {projects.map((project) => (
+          <article className={styles.item} key={project.id}>
+            <time>{project.period}</time>
             <div>
-              <h3>{item.role}</h3>
-              <p className={styles.company}>
-                {item.company}
-                {item.isPlaceholder && <span>예시</span>}
-              </p>
-              <p>{item.description}</p>
-              {item.projectId && (
-                <a
-                  className={styles.projectLink}
-                  href={`#${item.projectId}`}
-                >
-                  프로젝트 보기 ↗
-                </a>
-              )}
+              <h3><a className={styles.projectLink} href={"#" + project.id}>{project.title}</a></h3>
+              <p>{project.role}</p>
             </div>
           </article>
         ))}

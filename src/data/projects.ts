@@ -2,60 +2,55 @@ import type { Project } from "../types";
 
 export const fleaWiki = "https://github.com/hyundai-autoever-team3/fleaflea-backend/wiki";
 export const fleaRecords = [
-  { title: "동시 수정 100쌍 재현", page: "Redis-분산-락-도입과-k6-시나리오-테스트" },
-  { title: "DB 락 단독과 Redisson 조합 비교", page: "DB-락만으로도-변경을-지킬-수-있을까" },
-  { title: "GCP 이전과 배포·복원 기록", page: "AWS에서-GCP로-옮기고-배포까지-정리하기" },
+  { title: "두 사람이 동시에 수정하면 무엇이 남을까?", page: "Redis-분산-락-도입과-k6-시나리오-테스트" },
+  { title: "수정 순서를 지키는 두 방법 비교", page: "DB-락만으로도-변경을-지킬-수-있을까" },
+  { title: "서버 이전과 데이터 복원 기록", page: "AWS에서-GCP로-옮기고-배포까지-정리하기" },
 ];
 
 export const projects: Project[] = [
   {
     id: "fleaflea",
-    title: "FleaFlea",
+    title: "플리플리",
     badge: "Backend",
-    description:
-      "친구·지인과 물건을 판매·나눔·대여·교환하는 팀 프로젝트입니다. 물건을 도감에 등록하고, 초대 링크로 사람들을 모아 플리마켓을 열 수 있습니다.",
+    description: "팔거나 빌려줄 물건을 올리고, 링크로 친구를 초대해 작은 장터를 여는 서비스입니다.",
     period: "2026. 09 — 2026. 11",
-    role: "도감·마켓·채팅 개발 · 동시성 검증 · AWS에서 GCP로 이전",
+    role: "상품 등록·장터 관리·1:1 채팅 개발",
     stack: ["Java", "Spring Boot", "JPA", "QueryDSL", "PostgreSQL", "Redis", "WebSocket", "k6", "AWS", "GCP"],
     link: "https://github.com/hyundai-autoever-team3/fleaflea-backend",
     records: fleaRecords.map(({ title, page }) => ({ title, url: fleaWiki + "/" + page })),
     highlights: [
-      "도감·마켓 API와 WebSocket 기반 1:1 채팅 구현",
-      "마켓 수정 경로에 Redis 분산 락과 PostgreSQL 비관적 락 적용",
-      "Redis Pub/Sub로 서로 다른 서버에 연결된 사용자에게 채팅 이벤트 전달",
-      "별도 GCP 서버에서 k6 테스트로 데이터 정합성·응답 지연·처리량 비교",
+      "두 사람이 장터 제목과 소개를 동시에 고쳐도 두 변경이 모두 남도록 수정 순서를 조정했습니다.",
+      "서로 다른 서버에 접속한 사람끼리도 채팅 메시지를 주고받도록 연결했습니다.",
     ],
-    status: "GCP 이전과 블루·그린 배포를 완료했습니다. 2026년 12월 11일 최종 DB의 복원을 확인하고 서버 운영을 종료했습니다.",
+    status: "서버 운영 종료 · 2026년 12월",
   },
   {
     id: "monitoring-dashboard",
     title: "산업 장비 통합 모니터링 대시보드",
     badge: "Backend",
-    description:
-      "산업 장비의 metadata와 telemetry를 수집해 실시간 상태와 센서 데이터를 대시보드에 반영하는 서비스입니다.",
+    description: "여러 장비의 작동 상태와 센서 측정값을 한 화면에서 확인하는 서비스입니다.",
     period: "2026. 03 — 2026. 06",
-    role: "Spring Boot 도메인 API · MQTT 수신 · AWS 배포",
+    role: "장비 데이터 수집·저장 및 서버 배포",
     stack: ["Java", "Spring Boot", "JPA", "PostgreSQL", "Redis", "MQTT"],
     link: "https://github.com/SeungJunS0ng/DashBoard/tree/develop",
     highlights: [
-      "장비·센서·대시보드·위젯 CRUD 및 검색 API 구현",
-      "metadata upsert와 telemetry 이력 저장을 분리한 메시지 처리",
-      "Redis 최신 snapshot 캐싱과 WebSocket 실시간 이벤트 전달",
+      "장비와 센서를 등록하고 검색하는 기능을 만들었습니다.",
+      "장비 정보는 최신 값으로 갱신하고, 센서 측정값은 시간에 따른 변화를 볼 수 있도록 계속 쌓았습니다.",
+      "화면을 열면 최근 측정값을 먼저 보여주고, 새 측정값이 들어오면 화면을 갱신했습니다.",
     ],
   },
   {
     id: "battery-insight",
     title: "Battery Insight",
     badge: "Android",
-    description:
-      "디바이스 배터리 데이터를 수집하고 AI 분석 서버의 SOH 결과를 시각화하는 Android 기반 IoT 서비스입니다.",
+    description: "기기에서 수집한 배터리 데이터를 서버로 보내고, 분석한 배터리 건강 상태를 보여주는 안드로이드 앱입니다.",
     period: "2026. 03 — 2026. 06",
-    role: "데이터 수집 · MQTT/HTTP 통신 · UI 상태 관리",
+    role: "배터리 측정·전송 및 결과 화면 개발",
     stack: ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "AWS IoT MQTT"],
     highlights: [
-      "BatteryManager 기반 battery telemetry payload 생성",
-      "MQTT 실시간 전송과 HTTP 조회 fallback 구성",
-      "Room migration과 백그라운드 수집 종료 문제 해결",
+      "안드로이드에서 읽은 배터리 측정값을 서버로 전송했습니다.",
+      "실시간 연결로 결과를 받지 못하면 서버에 다시 조회하도록 했습니다.",
+      "앱을 화면에 띄우지 않았을 때 데이터 수집이 중단되는 문제를 해결했습니다.",
     ],
   },
 ];
