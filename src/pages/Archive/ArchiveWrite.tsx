@@ -1,4 +1,5 @@
-import { Link, useNavigate } from "react-router-dom";
+import { ArchiveBackLink } from "./ArchiveBackLink";
+import { useNavigate } from "react-router-dom";
 import { useArchiveAction } from "../../hooks/useArchiveAction";
 import { ArchiveForm } from "./components/ArchiveForm/ArchiveForm";
 import styles from "./Archive.module.css";
@@ -10,7 +11,7 @@ export function ArchiveWrite() {
   return (
     <main className={styles.page}>
       <section className={styles.content}>
-        <Link className={styles.backLink} to="/archive">목록으로</Link>
+        <ArchiveBackLink className={styles.backLink} to="/archive">목록으로</ArchiveBackLink>
         <h1>새 글 작성</h1>
         <ArchiveForm
           submitLabel="저장"

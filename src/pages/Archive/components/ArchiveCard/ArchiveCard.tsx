@@ -25,14 +25,14 @@ export function ArchiveCard({
       <div className={styles.body}>
         <div className={styles.header}>
           <h2 className={styles.title}>
-            <Link to={`/archive/${post.id}`} state={{ fromList: true }}>{post.title}</Link>
+            <Link to={`/archive/${post.id}`} state={{ backTo: "/archive" }}>{post.title}</Link>
           </h2>
           <p className={styles.commentCount}>답변 {post.comment_count ?? 0}</p>
         </div>
 
         <p className={styles.preview}>
           {post.excerpt}{" "}
-          <Link className={styles.moreLink} to={`/archive/${post.id}`} state={{ fromList: true }}>
+          <Link className={styles.moreLink} to={`/archive/${post.id}`} state={{ backTo: "/archive" }}>
             ... 더보기
           </Link>
         </p>

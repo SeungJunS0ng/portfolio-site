@@ -1,4 +1,5 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { ArchiveBackLink } from "./ArchiveBackLink";
+import { useNavigate, useParams } from "react-router-dom";
 import { useArchiveAction } from "../../hooks/useArchiveAction";
 import { useArchivePost } from "../../hooks/useArchivePost";
 import { ArchiveForm } from "./components/ArchiveForm/ArchiveForm";
@@ -13,7 +14,7 @@ export function ArchiveEdit() {
   return (
     <main className={styles.page}>
       <section className={styles.content}>
-        <Link className={styles.backLink} to={`/archive/${id}`}>상세로</Link>
+        <ArchiveBackLink className={styles.backLink} to={`/archive/${id}`}>상세로</ArchiveBackLink>
         <h1>글 수정</h1>
         {isPending && <p>불러오는 중입니다.</p>}
         {isError || !post ? <p role="alert">글을 불러오지 못했습니다.</p> : (

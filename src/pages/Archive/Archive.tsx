@@ -159,7 +159,7 @@ export function Archive() {
         )}
         <footer className={styles.archiveFooter}>
           <Link to="/">홈으로 돌아가기</Link>
-          <Link to="/archive/new">새 글 작성</Link>
+          <Link to="/archive/new" state={{ backTo: "/archive" }}>새 글 작성</Link>
         </footer>
       </section>
     </main>
