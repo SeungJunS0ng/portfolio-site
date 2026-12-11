@@ -13,6 +13,8 @@ import { useActiveSection } from "./hooks/useActiveSection";
 import { Home } from "./pages/Home/Home";
 import { scrollToSection } from "./utils/scrollToSection";
 
+const homeSectionIds = navigation.filter(({ id }) => id !== "archive").map(({ id }) => id);
+
 const Archive = lazy(() =>
   import("./pages/Archive/Archive").then(({ Archive: Page }) => ({ default: Page })),
 );
@@ -62,7 +64,7 @@ function AppLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const queryClient = useQueryClient();
-  const activeSection = useActiveSection(navigation.map((item) => item.id));
+  const activeSection = useActiveSection(homeSectionIds, location.pathname === "/");
 
   useLayoutEffect(() => {
     if (location.pathname.startsWith("/archive")) {

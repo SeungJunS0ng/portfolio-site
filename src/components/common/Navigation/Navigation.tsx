@@ -20,6 +20,7 @@ export function Navigation({
         {items.map((item) => (
           <li key={item.id}>
             <button
+              aria-current={activeId === item.id ? (item.id === "archive" ? "page" : "location") : undefined}
               className={activeId === item.id ? styles.active : ""}
               onMouseEnter={() => onNavigateIntent?.(item.id)}
               onFocus={() => onNavigateIntent?.(item.id)}
