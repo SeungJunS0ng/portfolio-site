@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-site-ten-lac-84.vercel.app/sitemap.xml
