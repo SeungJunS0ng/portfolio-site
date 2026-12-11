@@ -1,11 +1,8 @@
 .section { padding: 6rem 3rem; }
 .content { display: grid; max-width: 56rem; margin-inline: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; align-items: start; }
-.content :global(.section-label), .sectionTitle, .introduction { grid-column: 1 / -1; }
+.content :global(.section-label), .sectionTitle, .quickLinks { grid-column: 1 / -1; }
 .sectionTitle { width: 100%; padding-bottom: 0.75rem; border-bottom: 3px solid var(--blue-100); font: var(--font-h1); letter-spacing: -0.04em; }
-.introduction { max-width: 34rem; margin-top: 1.5rem; }
-.introLead { color: var(--gray-900); font: var(--font-h3); font-weight: 700; letter-spacing: -0.03em; line-height: 1.45; }
-.introDescription { margin-top: 0.75rem; color: var(--gray-700); font: var(--font-body2); line-height: 1.7; }
-.introDescription strong { color: var(--gray-900); font-weight: 700; }
+.quickLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin-top: 0.5rem; }
 .profileDetails { grid-column: 1; display: grid; width: 100%; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--gray-300); }
 .profileDetails div { display: grid; gap: 0.45rem; min-width: 0; padding: 1rem 0; border-bottom: 1px solid var(--gray-300); }
 .profileDetails div:first-child { padding-top: 0; }
@@ -18,11 +15,11 @@
 .contactDetails a:hover { color: var(--blue-700); text-decoration: underline; text-underline-offset: 0.2rem; }
 .contactDetails svg { flex: 0 0 auto; width: 1rem; height: 1rem; fill: currentColor; }
 .contactDetails a:nth-child(-n + 2) svg { fill: none; }
-.archiveLink { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 0.35rem; width: fit-content; margin-top: 2rem; color: var(--blue-700); font: var(--font-small); font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 0.15rem; transition: gap 160ms ease, color 160ms ease; }
-.archiveLink:hover { gap: 0.55rem; color: var(--blue-900); }
+.quickLink { display: inline-flex; align-items: center; gap: 0.35rem; width: fit-content; color: var(--blue-700); font: var(--font-small); font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 0.15rem; transition: gap 160ms ease, color 160ms ease; }
+.quickLink:hover { gap: 0.55rem; color: var(--blue-900); }
 .bootcamp { grid-column: 2; align-self: start; justify-self: start; display: grid; gap: 0.65rem; width: min(100%, 20rem); margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--gray-300); color: var(--gray-700); }
 .bootcampLabel { color: var(--blue-700); font: var(--font-small); font-weight: 700; letter-spacing: 0.08em; }
 .bootcamp h3 { color: var(--gray-900); font: var(--font-body2); font-weight: 700; letter-spacing: -0.03em; }
 .bootcamp time { color: var(--gray-700); font: var(--font-small); }
 @media (max-width: 720px) { .section { padding: 5rem 1.5rem; } .content { display: flex; flex-direction: column; align-items: flex-start; } .bootcamp { width: 100%; margin: 1.5rem 0 0; } }
-@media (max-width: 480px) { .section { padding: 4rem 1.25rem; } .sectionTitle { font-size: 1.75rem; } .introduction { margin-top: 1.25rem; } .introLead { font-size: 1.25rem; } .introDescription { font-size: 1rem; } .profileDetails { gap: 1.25rem; margin-top: 1.5rem; } .contactDetails a { overflow-wrap: anywhere; } }
+@media (max-width: 480px) { .section { padding: 4rem 1.25rem; } .sectionTitle { font-size: 1.75rem; } .profileDetails { gap: 1.25rem; margin-top: 1.5rem; } .contactDetails a { overflow-wrap: anywhere; } }

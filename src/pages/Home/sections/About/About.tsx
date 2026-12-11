@@ -7,11 +7,10 @@ export function About() {
       <div className={styles.content}>
         <p className="section-label">01 / ABOUT</p>
         <h1 className={styles.sectionTitle}>송승준 · 백엔드 개발자</h1>
-        <div className={styles.introduction}>
-          <p>
-            <a className={styles.archiveLink} href="#projects">프로젝트 보기 ↓</a>
-          </p>
-        </div>
+        <nav className={styles.quickLinks} aria-label="포트폴리오 바로가기">
+          <a className={styles.quickLink} href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+          <Link className={styles.quickLink} to="/archive">개발 기록 <span aria-hidden="true">→</span></Link>
+        </nav>
         <dl className={styles.profileDetails}>
           <div>
             <dt>학력</dt>
@@ -49,9 +48,6 @@ export function About() {
             2026. 07. 06 — 2026. 12. 28
           </time>
         </aside>
-        <Link to="/archive" className={styles.archiveLink}>
-          Archive · 개발 기록 보러가기 <span aria-hidden="true">↗</span>
-        </Link>
       </div>
     </section>
   );
