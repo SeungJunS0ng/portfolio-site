@@ -15,8 +15,6 @@
 @media (max-width: 480px) { .grid { gap: 1rem; margin-top: 2rem; } .card { min-height: 0; padding: 1.25rem; } .stack { margin: 1.25rem 0; } }
 
 
-.card { scroll-margin-top: 5rem; }
-@media (max-width: 720px) { .card { scroll-margin-top: 10rem; } }
 
 .links:empty { display: none; }
 

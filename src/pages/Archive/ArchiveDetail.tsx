@@ -1,6 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
 import { useArchiveAction } from "../../hooks/useArchiveAction";
 import { useArchiveComments } from "../../hooks/useArchiveComments";
@@ -15,6 +15,7 @@ type AdminAction = "status" | "delete";
 export function ArchiveDetail() {
   const { id = "" } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const { data: post, isPending, isError } = useArchivePost(id);
   const { data: comments = [], isPending: isCommentsPending } = useArchiveComments(id);
   const action = useArchiveAction();
@@ -35,7 +36,11 @@ export function ArchiveDetail() {
   return (
     <main className={styles.page}>
       <section className={styles.content}>
-        <Link className={styles.back} to="/archive">목록으로 돌아가기</Link>
+        {location.state?.fromList ? (
+          <button className={styles.back} onClick={() => navigate(-1)}>목록으로 돌아가기</button>
+        ) : (
+          <Link className={styles.back} to="/archive">목록으로 돌아가기</Link>
+        )}
         {!id ? <p>잘못된 접근입니다.</p> : isPending ? <p>불러오는 중입니다.</p> : isError ? <p role="alert">글을 불러오지 못했습니다.</p> : !post ? <p>존재하지 않거나 삭제된 글입니다.</p> : (
           <>
             <article className={styles.post}>

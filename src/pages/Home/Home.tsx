@@ -1,7 +1,5 @@
-import { useEffect } from "react";
 import { Footer } from "../../components/common/Footer/Footer";
 import { TopButton } from "../../components/common/TopButton/TopButton";
-import { scrollToSection } from "../../utils/scrollToSection";
 import { About } from "./sections/About/About";
 import { Contact } from "./sections/Contact/Contact";
 import { Experience } from "./sections/Experience/Experience";
@@ -10,11 +8,6 @@ import { Skills } from "./sections/Skills/Skills";
 import styles from "./Home.module.css";
 
 export function Home() {
-  useEffect(() => {
-    const sectionId = window.location.hash.slice(1);
-    if (sectionId) scrollToSection(sectionId, "auto");
-  }, []);
-
   return (
     <div className={styles.page}>
       <main>

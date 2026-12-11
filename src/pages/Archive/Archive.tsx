@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { useArchivePosts } from "../../hooks/useArchivePosts";
 import { useUpdateArchivePostStatus } from "../../hooks/useUpdateArchivePostStatus";
@@ -8,7 +8,9 @@ import type { ArchiveStatus } from "../../types";
 import { AdminPasswordModal } from "./components/AdminPasswordModal/AdminPasswordModal";
 
 export function Archive() {
-  const [status, setStatus] = useState<ArchiveStatus | null>(null);
+  const [params, setParams] = useSearchParams();
+  const filter = params.get("status");
+  const status = filter === "resolved" || filter === "unresolved" ? filter : null;
   const {
     data,
     isPending,
@@ -26,9 +28,10 @@ export function Archive() {
   } | null>(null);
 
   function handleFilterClick(nextStatus: ArchiveStatus) {
-    setStatus((currentStatus) =>
-      currentStatus === nextStatus ? null : nextStatus,
-    );
+    const next = new URLSearchParams(params);
+    if (nextStatus === status) next.delete("status");
+    else next.set("status", nextStatus);
+    setParams(next, { preventScrollReset: true });
   }
 
   function handleStatusToggle(postId: string, currentStatus: ArchiveStatus) {

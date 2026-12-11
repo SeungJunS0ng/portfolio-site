@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { projects } from "../../../../data/projects";
 import styles from "./Experience.module.css";
 
@@ -12,7 +13,7 @@ export function Experience() {
           <article className={styles.item} key={project.id}>
             <time>{project.period}</time>
             <div>
-              <h3><a className={styles.projectLink} href={"#" + project.id}>{project.title}</a></h3>
+              <h3><Link className={styles.projectLink} to={"/#" + project.id}>{project.title}</Link></h3>
               <p>{project.experience}</p>
             </div>
           </article>

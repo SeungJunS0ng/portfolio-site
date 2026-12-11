@@ -8,7 +8,7 @@ export function About() {
         <p className="section-label">01 / ABOUT</p>
         <h1 className={styles.title}>송승준 · 백엔드 개발자</h1>
         <nav className={styles.links} aria-label="포트폴리오 바로가기">
-          <a href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+          <Link to="/#projects">프로젝트 보기 <span aria-hidden="true">↓</span></Link>
           <Link to="/archive">개발 기록 <span aria-hidden="true">→</span></Link>
         </nav>
       </div>

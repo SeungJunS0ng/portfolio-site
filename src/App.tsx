@@ -1,17 +1,16 @@
-import { Component, type ReactNode, lazy, Suspense, useCallback, useLayoutEffect } from "react";
+import { Component, type ReactNode, lazy, Suspense, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  BrowserRouter,
-  Route,
-  Routes,
+  createBrowserRouter,
+  Outlet,
+  RouterProvider,
+  ScrollRestoration,
   useLocation,
-  useNavigate,
 } from "react-router-dom";
 import { Header } from "./components/common/Header/Header";
 import { navigation } from "./data/navigation";
 import { useActiveSection } from "./hooks/useActiveSection";
 import { Home } from "./pages/Home/Home";
-import { scrollToSection } from "./utils/scrollToSection";
 
 const homeSectionIds = navigation.filter(({ id }) => id !== "archive").map(({ id }) => id);
 
@@ -61,16 +60,9 @@ function ArchiveLoadingFallback() {
 }
 
 function AppLayout() {
-  const navigate = useNavigate();
   const location = useLocation();
   const queryClient = useQueryClient();
   const activeSection = useActiveSection(homeSectionIds, location.pathname === "/");
-
-  useLayoutEffect(() => {
-    if (location.pathname.startsWith("/archive")) {
-      window.scrollTo(0, 0);
-    }
-  }, [location.pathname]);
 
   const prefetchArchive = useCallback((id: string) => {
     if (id !== "archive") return;
@@ -83,53 +75,34 @@ function AppLayout() {
     ]).catch(() => {});
   }, [queryClient]);
 
-  const handleNavigate = useCallback(
-    (id: string) => {
-      if (id === "archive") {
-        navigate("/archive");
-        return;
-      }
-
-      if (location.pathname !== "/") {
-        navigate(`/#${id}`);
-        window.setTimeout(() => scrollToSection(id, "auto"), 0);
-        return;
-      }
-
-      scrollToSection(id, "smooth");
-    },
-    [location.pathname, navigate],
-  );
-
   return (
     <>
       <Header
         items={navigation}
         activeId={location.pathname.startsWith("/archive") ? "archive" : activeSection}
-        onNavigate={handleNavigate}
         onNavigateIntent={prefetchArchive}
       />
       <RouteErrorBoundary key={location.pathname}>
         <Suspense fallback={<ArchiveLoadingFallback />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/archive" element={<Archive />} />
-            <Route path="/archive/new" element={<ArchiveWrite />} />
-            <Route path="/archive/:id" element={<ArchiveDetail />} />
-            <Route path="/archive/:id/edit" element={<ArchiveEdit />} />
-          </Routes>
+          <Outlet />
         </Suspense>
       </RouteErrorBoundary>
+      <ScrollRestoration />
     </>
   );
 }
 
-function App() {
-  return (
-    <BrowserRouter>
-      <AppLayout />
-    </BrowserRouter>
-  );
-}
+const router = createBrowserRouter([{
+  element: <AppLayout />,
+  children: [
+    { path: "/", element: <Home /> },
+    { path: "/archive", element: <Archive /> },
+    { path: "/archive/new", element: <ArchiveWrite /> },
+    { path: "/archive/:id", element: <ArchiveDetail /> },
+    { path: "/archive/:id/edit", element: <ArchiveEdit /> },
+  ],
+}]);
 
-export default App;
+export default function App() {
+  return <RouterProvider router={router} />;
+}
