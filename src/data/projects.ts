@@ -9,6 +9,25 @@ export const fleaRecords = [
 
 export const projects: Project[] = [
   {
+    id: "hyundai-parts-erp",
+    title: "현대파츠 ERP",
+    badge: "Backend",
+    description: "자동차 부품을 취급하는 본사와 지점이 부품 가격, 재고, 구매·판매 내역을 함께 관리하는 업무 시스템입니다.",
+    period: "2026. 11 — 현재",
+    experience: "부품 관리와 직원 알림 기능을 개발하고, 팀이 각 서비스를 테스트하고 배포하는 개발 서버를 구성했습니다.",
+    stack: ["Java", "Spring Boot", "PostgreSQL", "Jenkins", "Docker Compose", "AWS EC2"],
+    link: "https://github.com/Hyundai-Autoever-4th-ERP",
+    records: [
+      { title: "부품 관리 코드", url: "https://github.com/Hyundai-Autoever-4th-ERP/erp-item" },
+      { title: "직원 알림 코드", url: "https://github.com/Hyundai-Autoever-4th-ERP/erp-notification" },
+      { title: "개발 서버 구성과 배포 기록", url: "https://github.com/Hyundai-Autoever-4th-ERP/infra/wiki" },
+    ],
+    highlights: [
+      "본사에서 부품 단가를 바꾸면 지점에서도 같은 부품 번호로 최신 가격을 확인할 수 있습니다.",
+      "같은 업무 알림을 여러 번 전송해도 직원의 알림함에는 한 건만 남도록 했습니다.",
+    ],
+  },
+  {
     id: "fleaflea",
     title: "플리플리",
     badge: "Backend",
