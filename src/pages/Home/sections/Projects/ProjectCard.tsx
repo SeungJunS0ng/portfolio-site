@@ -15,9 +15,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           )}
         </h3>
         <p>{project.description}</p>
-        <p className={styles.meta}>
-          {project.period} · {project.role}
-        </p>
         <ul className={styles.highlights}>
           {project.highlights.map((highlight) => (
             <li key={highlight}>{highlight}</li>

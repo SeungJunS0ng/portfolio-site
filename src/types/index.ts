@@ -11,7 +11,6 @@ export type Project = {
   badge?: string;
   description: string;
   period: string;
-  role: string;
   experience: string;
   stack: string[];
   link?: string;
