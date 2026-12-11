@@ -56,7 +56,7 @@ export function Archive() {
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} archive-page`}>
       <section className={styles.content}>
         <p className="section-label">06 / ARCHIVE</p>
         <div className={styles.titleRow}>

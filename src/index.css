@@ -154,6 +154,17 @@ ol {
   border: 1px solid var(--gray-200);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .archive-page {
+    animation: archive-page-enter 220ms ease-out;
+  }
+
+  @keyframes archive-page-enter {
+    from { opacity: 0.45; translate: 0 5px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
 @keyframes route-skeleton {
   to { background-position: -200% 0; }
 }
