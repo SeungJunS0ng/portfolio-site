@@ -1,3 +1,4 @@
+import { fleaRecords, fleaWiki } from "../../data/projects";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { useArchivePosts } from "../../hooks/useArchivePosts";
@@ -12,6 +13,7 @@ export function Archive() {
   const {
     data,
     isPending,
+    refetch,
     isError,
     hasNextPage,
     fetchNextPage,
@@ -57,8 +59,14 @@ export function Archive() {
         <p className="section-label">06 / ARCHIVE</p>
         <div className={styles.titleRow}>
           <h1>Archive</h1>
-          <Link className={styles.writeLink} to="/archive/new">새 글 작성</Link>
         </div>
+
+        <section aria-label="공개 기술 기록" className={styles.records}>
+          <h2>FleaFlea 기술 기록</h2>
+          <ul>{fleaRecords.map(({ title, page }) => (
+            <li key={page}><a href={fleaWiki + "/" + page}>{title} ↗</a></li>
+          ))}</ul>
+        </section>
 
         <div
           className={styles.filters}
@@ -93,7 +101,7 @@ export function Archive() {
 
         {isError && (
           <p role="alert">
-            글을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.
+            추가 글 목록을 불러오지 못했습니다. <button type="button" onClick={() => void refetch()}>다시 불러오기</button>
           </p>
         )}
 
@@ -154,7 +162,10 @@ export function Archive() {
             }}
           />
         )}
-        <Link to="/">홈으로 돌아가기</Link>
+        <footer className={styles.archiveFooter}>
+          <Link to="/">홈으로 돌아가기</Link>
+          <Link to="/archive/new">새 글 작성</Link>
+        </footer>
       </section>
     </main>
   );

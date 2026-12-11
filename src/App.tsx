@@ -49,8 +49,7 @@ function AppLayout() {
 
   useLayoutEffect(() => {
     if (location.pathname.startsWith("/archive")) {
-      const initialScrollTop = location.pathname === "/archive" ? 104 : 0;
-      window.scrollTo(0, initialScrollTop);
+      window.scrollTo(0, 0);
     }
   }, [location.pathname]);
 

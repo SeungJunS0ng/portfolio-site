@@ -20,9 +20,9 @@ export function Home() {
     <div className={styles.page}>
       <main>
         <About />
-        <Experience />
-        <Skills />
         <Projects />
+        <Skills />
+        <Experience />
         <Contact />
       </main>
       <Footer />

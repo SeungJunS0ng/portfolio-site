@@ -5,7 +5,7 @@ import styles from "./Projects.module.css";
 export function Projects() {
   return (
     <section id="projects" className="section">
-      <p className="section-label">04 / PROJECTS</p>
+      <p className="section-label">02 / PROJECTS</p>
       <h2>
         문제를 데이터와 운영 흐름으로
         <br />

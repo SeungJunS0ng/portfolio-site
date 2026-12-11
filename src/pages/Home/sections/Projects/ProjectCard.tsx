@@ -5,7 +5,7 @@ type ProjectCardProps = { project: Project; index: number };
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   return (
-    <article className={styles.card}>
+    <article id={project.id} className={styles.card}>
       <div className={styles.number}>0{index + 1}</div>
       <div>
         <h3>
@@ -24,18 +24,18 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           ))}
         </ul>
         {project.result && <p className={styles.result}>{project.result}</p>}
-        {project.ongoing && <p className={styles.ongoing}>진행 중 · {project.ongoing}</p>}
+        {project.status && <p className={styles.ongoing}>{project.status}</p>}
         <ul className={styles.stack}>
           {project.stack.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
         <ul className={styles.links}>
-          <li>
+          {project.link && <li>
             <a href={project.link} target="_blank" rel="noreferrer">
               GitHub ↗
             </a>
-          </li>
+          </li>}
           {project.demo && (
             <li>
               <a href={project.demo} target="_blank" rel="noreferrer">
@@ -43,13 +43,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               </a>
             </li>
           )}
-          {project.study && (
-            <li>
-              <a href={project.study} target="_blank" rel="noreferrer">
-                기술·검증 기록 ↗
-              </a>
-            </li>
-          )}
+          {project.records?.map(({ title, url }) => (
+            <li key={url}><a href={url} target="_blank" rel="noreferrer">{title} ↗</a></li>
+          ))}
         </ul>
       </div>
     </article>

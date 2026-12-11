@@ -3,7 +3,7 @@
 /* Medium 500 - Header Nav */
 @font-face {
   font-family: "Paperlogy";
-  src: url("/fonts/Paperlogy-5Medium.ttf") format("truetype");
+  src: url("/fonts/Paperlogy-5Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -12,7 +12,7 @@
 /* Bold 700 - Section / Project Title */
 @font-face {
   font-family: "Paperlogy";
-  src: url("/fonts/Paperlogy-7Bold.ttf") format("truetype");
+  src: url("/fonts/Paperlogy-7Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -21,7 +21,7 @@
 /* ExtraBold 800 - Logo / Name */
 @font-face {
   font-family: "Paperlogy";
-  src: url("/fonts/Paperlogy-8ExtraBold.ttf") format("truetype");
+  src: url("/fonts/Paperlogy-8ExtraBold.woff2") format("woff2");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -30,7 +30,7 @@
 /* Variable Font */
 @font-face {
   font-family: "Pretendard";
-  src: url("/fonts/PretendardVariable.ttf") format("truetype");
+  src: url("/fonts/PretendardVariable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;

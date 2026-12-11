@@ -6,7 +6,7 @@ export const experience: Experience[] = [
     role: "FleaFlea — 친구·지인 기반 물품 거래 서비스",
     company: "Backend Developer",
     description:
-      "도감·마켓·채팅 API와 WebSocket 기반 1:1 채팅을 개발했습니다. Redis 분산 락으로 동시 수정 시 변경 유실을 방지하고, Pub/Sub로 서버 간 채팅 이벤트를 전달했습니다. 외부 k6 테스트로 데이터 정합성과 응답 시간을 함께 검증했습니다.",
+      "도감·마켓·채팅 API와 WebSocket 기반 1:1 채팅을 개발했습니다. 마켓 동시 수정 테스트와 서버 간 채팅 이벤트 전달을 담당했습니다.",
     projectId: "fleaflea",
   },
   {

@@ -1,13 +1,11 @@
 import { experience } from "../../../../data/experience";
-import { useScrollTo } from "../../../../hooks/useScrollTo";
 import styles from "./Experience.module.css";
 
 export function Experience() {
-  const scrollTo = useScrollTo();
 
   return (
     <section id="experience" className="section">
-      <p className="section-label">02 / EXPERIENCE</p>
+      <p className="section-label">04 / EXPERIENCE</p>
       <h2>
         데이터를 흐르게 만들고,
         <br />
@@ -25,12 +23,12 @@ export function Experience() {
               </p>
               <p>{item.description}</p>
               {item.projectId && (
-                <button
+                <a
                   className={styles.projectLink}
-                  onClick={() => scrollTo("projects")}
+                  href={`#${item.projectId}`}
                 >
                   프로젝트 보기 ↗
-                </button>
+                </a>
               )}
             </div>
           </article>

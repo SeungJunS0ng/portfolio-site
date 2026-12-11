@@ -28,11 +28,11 @@ export type Project = {
   period: string;
   role: string;
   stack: string[];
-  link: string;
+  link?: string;
   demo?: string;
-  study?: string;
+  records?: { title: string; url: string }[];
   result?: string;
-  ongoing?: string;
+  status?: string;
   highlights: string[];
   image?: string;
 };

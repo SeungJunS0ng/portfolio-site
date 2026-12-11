@@ -6,15 +6,15 @@ export function About() {
     <section id="about" className={styles.section}>
       <div className={styles.content}>
         <p className="section-label">01 / ABOUT</p>
-        <h1 className={styles.sectionTitle}>ABOUT ME</h1>
+        <h1 className={styles.sectionTitle}>송승준 · 백엔드 개발자</h1>
         <div className={styles.introduction}>
           <p className={styles.introLead}>
-            안녕하세요, 백엔드 개발자 송승준입니다.
+            같은 마켓을 두 사람이 동시에 수정하면 누구의 변경이 남을까요?
           </p>
           <p className={styles.introDescription}>
-            Spring Boot와 JPA를 기반으로 데이터 흐름을 설계하고,<br></br>
-            <strong> 서비스가 안정적으로 운영되는 방식</strong>을 고민하고
-            공부하고 있습니다.
+            FleaFlea에서 동시에 보낸 두 요청이 모두 성공해도 한쪽 변경이 사라지는 문제를 재현했습니다. 락 구성을 바꿔가며 저장된 값과 응답 시간을 함께 확인했습니다.
+          </p>
+          <p><a className={styles.archiveLink} href="#fleaflea">FleaFlea 실험 결과 보기 ↓</a>
           </p>
         </div>
         <dl className={styles.profileDetails}>
