@@ -17,7 +17,6 @@ export type Project = {
   stack: string[];
   link?: string;
   demo?: string;
-  records?: ProjectLink[];
   linkGroups?: { title: string; links: ProjectLink[] }[];
   highlights: string[];
   image?: string;

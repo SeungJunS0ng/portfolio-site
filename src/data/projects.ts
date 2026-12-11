@@ -1,12 +1,5 @@
 import type { Project } from "../types";
 
-export const fleaWiki = "https://github.com/hyundai-autoever-team3/fleaflea-backend/wiki";
-export const fleaRecords = [
-  { title: "두 사람이 동시에 수정하면 무엇이 남을까?", page: "Redis-분산-락-도입과-k6-시나리오-테스트" },
-  { title: "수정 순서를 지키는 두 방법 비교", page: "DB-락만으로도-변경을-지킬-수-있을까" },
-  { title: "서버 이전과 데이터 복원 기록", page: "AWS에서-GCP로-옮기고-배포까지-정리하기" },
-];
-
 export const projects: Project[] = [
   {
     id: "hyundai-parts-erp",
@@ -47,8 +40,22 @@ export const projects: Project[] = [
     period: "2026. 09 — 2026. 11",
     experience: "상품 등록과 장터 관리, 구매자와 판매자 사이의 1:1 채팅을 담당했습니다.",
     stack: ["Java", "Spring Boot", "JPA", "QueryDSL", "PostgreSQL", "Redis", "WebSocket", "k6", "AWS", "GCP"],
-    link: "https://github.com/hyundai-autoever-team3/fleaflea-backend",
-    records: fleaRecords.map(({ title, page }) => ({ title, url: fleaWiki + "/" + page })),
+    linkGroups: [
+      {
+        title: "코드",
+        links: [
+          { title: "백엔드 저장소", url: "https://github.com/hyundai-autoever-team3/fleaflea-backend" },
+        ],
+      },
+      {
+        title: "개발 기록",
+        links: [
+          { title: "채팅을 저장했는데 상대 화면에는 왜 안 떴을까?", url: "/archive/5e957833-7514-4952-aacc-70db9ea5996d" },
+          { title: "제목과 소개를 함께 고쳤는데 제목만 남은 이유", url: "/archive/aff57d10-02b1-4179-b482-0f1cb2472b41" },
+          { title: "플리플리 위키", url: "https://github.com/hyundai-autoever-team3/fleaflea-backend/wiki" },
+        ],
+      },
+    ],
     highlights: [
       "두 사람이 장터 제목과 소개를 동시에 고쳐도 두 변경이 모두 남도록 수정 순서를 조정했습니다.",
       "서로 다른 서버에 접속한 사람끼리도 채팅 메시지를 주고받도록 연결했습니다.",

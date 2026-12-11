@@ -55,9 +55,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               </a>
             </li>
           )}
-          {project.records?.map(({ title, url }) => (
-            <li key={url}><a href={url} target="_blank" rel="noreferrer">{title} ↗</a></li>
-          ))}
         </ul>
       </div>
     </article>
