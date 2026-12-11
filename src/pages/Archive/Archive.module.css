@@ -47,7 +47,5 @@
 @media (max-width: 600px) { .content { padding: 6rem 1.5rem; } .titleRow { align-items: flex-start; flex-direction: column; } }
 @media (max-width: 480px) { .content { padding: 5rem 1.25rem; } .content h1 { font-size: 2.5rem; } .writeLink { width: 100%; justify-content: center; } .filters { margin: 1.25rem 0; } }
 
-.records { margin: 1.5rem 0; }
-.records ul { display: grid; gap: 0.6rem; margin-top: 0.75rem; }
-.records a, [role="alert"] button { text-decoration: underline; }
+[role="alert"] button { text-decoration: underline; }
 .archiveFooter { display: flex; justify-content: space-between; gap: 1rem; }

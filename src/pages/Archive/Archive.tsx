@@ -1,4 +1,3 @@
-import { fleaRecords, fleaWiki } from "../../data/projects";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { useArchivePosts } from "../../hooks/useArchivePosts";
@@ -60,13 +59,6 @@ export function Archive() {
         <div className={styles.titleRow}>
           <h1>Archive</h1>
         </div>
-
-        <section aria-label="공개 기술 기록" className={styles.records}>
-          <h2>FleaFlea 기술 기록</h2>
-          <ul>{fleaRecords.map(({ title, page }) => (
-            <li key={page}><a href={fleaWiki + "/" + page}>{title} ↗</a></li>
-          ))}</ul>
-        </section>
 
         <div
           className={styles.filters}
