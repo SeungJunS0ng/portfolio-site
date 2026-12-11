@@ -52,7 +52,17 @@ export function ArchiveDetail() {
                 </div>
               </div>
               <div className={styles.markdown}>
-                <ReactMarkdown disallowedElements={["img"]} remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
+                <ReactMarkdown
+                  disallowedElements={["img"]}
+                  remarkPlugins={[remarkGfm]}
+                  components={{
+                    a: ({ href, children, title }) => /^https?:\/\//i.test(href ?? "")
+                      ? <a href={href} title={title} target="_blank" rel="noopener noreferrer">{children}<span aria-label="새 탭에서 열기"> ↗</span></a>
+                      : <a href={href} title={title}>{children}</a>,
+                  }}
+                >
+                  {post.content}
+                </ReactMarkdown>
               </div>
               {post.code && <section className={styles.codeSection}><p>{post.code_language}</p><pre><code>{post.code}</code></pre></section>}
               <footer className={styles.footer}>
