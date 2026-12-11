@@ -38,7 +38,7 @@ export const projects: Project[] = [
     badge: "Backend · 차량 앱",
     description: "차로 데리러 갈 때, 기다리는 사람은 휴대폰에서 차의 위치와 도착 예정 시간을 보고 운전자는 내비 화면에서 상대가 출발할 준비를 마쳤는지 확인할 수 있습니다.",
     period: "2026. 10 — 2026. 11",
-    experience: "공모전 제출 버전에서 차량 내비게이션을 연동하고, 픽업 정보를 공유하는 서버와 데이터 복원 절차를 개발했습니다.",
+    experience: "차량 앱에 내비게이션을 연결하고, 기다리는 사람의 휴대폰에 차의 위치와 도착 예정 시간을 보내는 서버를 개발했습니다.",
     stack: ["Kotlin", "Android Automotive OS", "Spring Boot", "PostgreSQL"],
     linkGroups: [
       {
