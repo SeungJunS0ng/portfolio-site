@@ -42,8 +42,9 @@
   padding: 0;
 }
 
-html {
-  scroll-padding-top: calc(var(--header-height, 4rem) + 8px);
+main section[id],
+main article[id] {
+  scroll-margin-top: calc(var(--header-height, 4rem) + 8px);
 }
 
 body {
