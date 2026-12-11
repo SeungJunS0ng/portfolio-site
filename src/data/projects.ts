@@ -14,7 +14,7 @@ export const projects: Project[] = [
     badge: "Backend",
     description:
       "친구·지인과 물건을 판매·나눔·대여·교환하는 팀 프로젝트입니다. 물건을 도감에 등록하고, 초대 링크로 사람들을 모아 플리마켓을 열 수 있습니다.",
-    period: "2026. 09 — 현재",
+    period: "2026. 09 — 2026. 11",
     role: "도감·마켓·채팅 개발 · 동시성 검증 · AWS에서 GCP로 이전",
     stack: ["Java", "Spring Boot", "JPA", "QueryDSL", "PostgreSQL", "Redis", "WebSocket", "k6", "AWS", "GCP"],
     link: "https://github.com/hyundai-autoever-team3/fleaflea-backend",
