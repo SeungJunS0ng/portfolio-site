@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { Project } from "../../../../types";
 import styles from "./Projects.module.css";
 
@@ -25,6 +26,22 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <li key={item}>{item}</li>
           ))}
         </ul>
+        {project.linkGroups?.map((group) => (
+          <section className={styles.linkGroup} key={group.title}>
+            <h4>{group.title}</h4>
+            <ul>
+              {group.links.map(({ title, url }) => (
+                <li key={url}>
+                  {url.startsWith("/") ? (
+                    <Link to={url}>{title}</Link>
+                  ) : (
+                    <a href={url} target="_blank" rel="noreferrer">{title} ↗</a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
         <ul className={styles.links}>
           {project.link && <li>
             <a href={project.link} target="_blank" rel="noreferrer">

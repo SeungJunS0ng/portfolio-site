@@ -16,12 +16,23 @@ export const projects: Project[] = [
     period: "2026. 11 — 현재",
     experience: "부품 관리와 직원 알림을 개발하고, 팀 공용 개발 서버와 서비스별 자동 배포를 담당했습니다.",
     stack: ["Java", "Spring Boot", "PostgreSQL", "Jenkins", "Docker Compose", "AWS EC2"],
-    records: [
-      { title: "인프라 저장소", url: "https://github.com/Hyundai-Autoever-4th-ERP/infra" },
-      { title: "배포 중 부품 조회를 검증한 기록", url: "/archive/ce678338-4b37-4472-a502-3bd49101a167" },
-      { title: "부품 관리 코드", url: "https://github.com/Hyundai-Autoever-4th-ERP/erp-item" },
-      { title: "직원 알림 코드", url: "https://github.com/Hyundai-Autoever-4th-ERP/erp-notification" },
-      { title: "개발 서버 구성과 배포 기록", url: "https://github.com/Hyundai-Autoever-4th-ERP/infra/wiki" },
+    linkGroups: [
+      {
+        title: "코드",
+        links: [
+          { title: "인프라", url: "https://github.com/Hyundai-Autoever-4th-ERP/infra" },
+          { title: "부품 관리", url: "https://github.com/Hyundai-Autoever-4th-ERP/erp-item" },
+          { title: "직원 알림", url: "https://github.com/Hyundai-Autoever-4th-ERP/erp-notification" },
+        ],
+      },
+      {
+        title: "개발 기록",
+        links: [
+          { title: "새 버전이 켜졌는데 주문 목록을 열 수 있을까?", url: "/archive/ce678338-4b37-4472-a502-3bd49101a167" },
+          { title: "주문 승인을 두 번 보내도 알림은 한 건이어야 한다", url: "/archive/817379d5-e8bd-4693-a490-381a662324a6" },
+          { title: "인프라 위키", url: "https://github.com/Hyundai-Autoever-4th-ERP/infra/wiki" },
+        ],
+      },
     ],
     highlights: [
       "팀원이 같은 주소로 계속 작업할 수 있도록 기존 버전을 켜 둔 채 새 버전에서 실제 API를 시험하고, 통과한 서비스만 교체하는 배포 절차를 구성했습니다.",

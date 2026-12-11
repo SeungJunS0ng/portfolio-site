@@ -5,6 +5,8 @@ export type Certification = {
   isPlaceholder?: boolean;
 };
 
+type ProjectLink = { title: string; url: string };
+
 export type Project = {
   id: string;
   title: string;
@@ -15,7 +17,8 @@ export type Project = {
   stack: string[];
   link?: string;
   demo?: string;
-  records?: { title: string; url: string }[];
+  records?: ProjectLink[];
+  linkGroups?: { title: string; links: ProjectLink[] }[];
   highlights: string[];
   image?: string;
 };

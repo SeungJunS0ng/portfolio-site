@@ -19,3 +19,9 @@
 @media (max-width: 720px) { .card { scroll-margin-top: 10rem; } }
 
 .links:empty { display: none; }
+
+.linkGroup { padding-top: 0.875rem; border-top: 1px solid var(--gray-500); font: var(--font-small); }
+.linkGroup + .linkGroup { margin-top: 1rem; }
+.linkGroup h4 { margin: 0 0 0.5rem; font-weight: 700; }
+.linkGroup ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+.linkGroup + .linkGroup ul { display: grid; }
