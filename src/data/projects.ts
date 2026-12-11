@@ -33,6 +33,37 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "majung",
+    title: "마중",
+    badge: "Backend · 차량 앱",
+    description: "차로 데리러 갈 때, 기다리는 사람은 휴대폰에서 차의 위치와 도착 예정 시간을 보고 운전자는 내비 화면에서 상대가 출발할 준비를 마쳤는지 확인할 수 있습니다.",
+    period: "2026. 10 — 2026. 11",
+    experience: "공모전 제출 버전에서 차량 내비게이션을 연동하고, 픽업 정보를 공유하는 서버와 데이터 복원 절차를 개발했습니다.",
+    stack: ["Kotlin", "Android Automotive OS", "Spring Boot", "PostgreSQL"],
+    linkGroups: [
+      {
+        title: "코드",
+        links: [
+          { title: "차량 앱", url: "https://github.com/majung-team/majung-vehicle-app" },
+          { title: "백엔드", url: "https://github.com/majung-team/majung-backend" },
+          { title: "탑승자 웹", url: "https://github.com/majung-team/majung-web" },
+        ],
+      },
+      {
+        title: "개발 기록",
+        links: [
+          { title: "내비가 돌려준 좌표가 0일 때 픽업 장소를 지키는 법", url: "/archive/ebe24db5-cfd0-4086-81ee-b415b558ddd8" },
+          { title: "백업한 파일로 픽업 서비스를 다시 띄워 보기", url: "/archive/6d2f81a9-0ecf-4a38-908b-708eabd132c7" },
+          { title: "마중 위키", url: "https://github.com/majung-team/majung/wiki" },
+        ],
+      },
+    ],
+    highlights: [
+      "탑승자는 초대 링크를 열어 만날 장소를 제안하고, 운전자가 수락하면 내비 경로에 새 장소가 반영됩니다.",
+      "픽업을 마치거나 취소하면 해당 탑승자와의 차량 위치 공유도 끝납니다.",
+    ],
+  },
+  {
     id: "fleaflea",
     title: "플리플리",
     badge: "Backend",
