@@ -51,7 +51,7 @@ export function ArchiveDetail() {
                 </div>
               </div>
               <div className={styles.markdown}>
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
+                <ReactMarkdown disallowedElements={["img"]} remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
               </div>
               {post.code && <section className={styles.codeSection}><p>{post.code_language}</p><pre><code>{post.code}</code></pre></section>}
               <footer className={styles.footer}>

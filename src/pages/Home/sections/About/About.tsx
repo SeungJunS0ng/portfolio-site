@@ -48,19 +48,11 @@ export function About() {
           </div>
         </dl>
         <aside className={styles.bootcamp} aria-label="현대오토에버 부트캠프 참여 정보">
-          <div className={styles.bootcampTop}>
-            <img src="/images/hyundai-autoever.png" alt="Hyundai AutoEver" />
-          </div>
           <p className={styles.bootcampLabel}>HYUNDAI AUTOEVER</p>
           <h3>부트캠프 참여 중</h3>
           <time dateTime="2026-07-06/2026-12-28">
             2026. 07. 06 — 2026. 12. 28
           </time>
-        </aside>
-      </div>
-      <div className={styles.profileColumn}>
-        <aside className={styles.profile} aria-label="프로필 이미지 영역">
-          <img src="/images/profile.png" alt="송승준 프로필 사진" decoding="async" />
         </aside>
         <Link to="/archive" className={styles.archiveLink}>
           Archive · 개발 기록 보러가기 <span aria-hidden="true">↗</span>
