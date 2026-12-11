@@ -4,3 +4,5 @@
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tags li { padding: 0.35rem 0.625rem; color: var(--blue-900); background: var(--blue-100); border-radius: var(--radius-pill); font: var(--font-small); font-weight: 700; }
 @media (max-width: 600px) { .group { grid-template-columns: 1fr; gap: 0.75rem; } }
+
+.usage { margin-top: 0.65rem; line-height: 1.6; }

@@ -1,30 +1,21 @@
-import { skills } from "../../../../data/skills";
+import { skillGroups } from "../../../../data/skills";
 import styles from "./Skills.module.css";
 
 export function Skills() {
-  const categories = [...new Set(skills.map((skill) => skill.category))];
-
   return (
     <section id="skills" className="section">
       <p className="section-label">03 / SKILLS</p>
-      <h2>
-        서비스의 흐름을 구성하는
-        <br />
-        기술 스택입니다.
-      </h2>
+      <h2>프로젝트에서 사용한 기술</h2>
       <div className={styles.grid}>
-        {categories.map((category) => (
+        {skillGroups.map(({ category, tools, usage }) => (
           <div key={category} className={styles.group}>
             <h3>{category}</h3>
-            <ul className={styles.tags}>
-              {skills
-                .filter((skill) => skill.category === category)
-                .map((skill) => (
-                  <li key={skill.name} title={skill.level}>
-                    {skill.name}
-                  </li>
-                ))}
-            </ul>
+            <div>
+              <ul className={styles.tags}>
+                {tools.map((tool) => <li key={tool}>{tool}</li>)}
+              </ul>
+              <p className={styles.usage}>{usage}</p>
+            </div>
           </div>
         ))}
       </div>

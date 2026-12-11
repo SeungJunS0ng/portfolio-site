@@ -1,9 +1,3 @@
-export type Skill = {
-  name: string;
-  category: string;
-  level: string;
-};
-
 export type Experience = {
   period: string;
   role: string;
@@ -31,7 +25,6 @@ export type Project = {
   link?: string;
   demo?: string;
   records?: { title: string; url: string }[];
-  result?: string;
   status?: string;
   highlights: string[];
   image?: string;
