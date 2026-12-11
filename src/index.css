@@ -42,6 +42,12 @@
   padding: 0;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html:has(main[data-smooth-scroll]) {
+    scroll-behavior: smooth;
+  }
+}
+
 main section[id],
 main article[id] {
   scroll-margin-top: calc(var(--header-height, 4rem) + 8px);
