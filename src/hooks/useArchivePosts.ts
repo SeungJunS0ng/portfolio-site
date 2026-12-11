@@ -13,6 +13,7 @@ export function archivePostsQueryOptions(status: ArchiveStatus | null) {
     getNextPageParam: (lastPage: Awaited<ReturnType<typeof getArchivePosts>>, allPages: unknown[]) =>
       lastPage.hasNextPage ? allPages.length : undefined,
     staleTime: ARCHIVE_POSTS_STALE_TIME,
+    retry: false,
     refetchOnWindowFocus: false,
   };
 }
