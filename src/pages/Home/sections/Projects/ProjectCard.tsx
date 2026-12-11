@@ -33,7 +33,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               {group.links.map(({ title, url }) => (
                 <li key={url}>
                   {url.startsWith("/") ? (
-                    <Link to={url}>{title}</Link>
+                    <Link to={url} state={{ backTo: "/" }}>{title}</Link>
                   ) : (
                     <a href={url} target="_blank" rel="noreferrer">{title} ↗</a>
                   )}

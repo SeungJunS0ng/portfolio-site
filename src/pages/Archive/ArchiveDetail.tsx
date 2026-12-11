@@ -1,7 +1,7 @@
 import { ArchiveBackLink } from "./ArchiveBackLink";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
 import { useArchiveAction } from "../../hooks/useArchiveAction";
 import { useArchiveComments } from "../../hooks/useArchiveComments";
@@ -16,6 +16,7 @@ type AdminAction = "status" | "delete";
 export function ArchiveDetail() {
   const { id = "" } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const fromProject = useLocation().state?.backTo === "/";
   const { data: post, isPending, isError } = useArchivePost(id);
   const { data: comments = [], isPending: isCommentsPending } = useArchiveComments(id);
   const action = useArchiveAction();
@@ -36,7 +37,9 @@ export function ArchiveDetail() {
   return (
     <main className={`${styles.page} page-enter`}>
       <section className={styles.content}>
-        <ArchiveBackLink className={styles.back} to="/archive">목록으로 돌아가기</ArchiveBackLink>
+        <ArchiveBackLink className={styles.back} to={fromProject ? "/" : "/archive"}>
+          {fromProject ? "프로젝트로 돌아가기" : "목록으로 돌아가기"}
+        </ArchiveBackLink>
         {!id ? <p>잘못된 접근입니다.</p> : isPending ? <p>불러오는 중입니다.</p> : isError ? <p role="alert">글을 불러오지 못했습니다.</p> : !post ? <p>존재하지 않거나 삭제된 글입니다.</p> : (
           <>
             <article className={styles.post}>
