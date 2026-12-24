@@ -123,8 +123,8 @@ export const projects: Project[] = [
       {
         title: "코드",
         links: [
-          { title: "백엔드 저장소", url: "https://github.com/SeungJunS0ng/DashBoard/tree/develop" },
-          { title: "MCP 서버", url: "https://github.com/SeungJunS0ng/DashBoard/tree/develop/mcp-server" },
+          { title: "백엔드 저장소", url: "https://github.com/SeungJunS0ng/DashBoard" },
+          { title: "MCP 서버", url: "https://github.com/SeungJunS0ng/DashBoard/tree/main/mcp-server" },
           { title: "팀 저장소", url: "https://github.com/jaewoongyoo/2026_Capstone_Team1" },
         ],
       },
