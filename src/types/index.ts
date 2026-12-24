@@ -10,6 +10,7 @@ type ProjectLink = { title: string; url: string };
 export type Project = {
   id: string;
   title: string;
+  icon: string;
   badge?: string;
   description: string;
   period: string;
@@ -19,7 +20,6 @@ export type Project = {
   demo?: string;
   linkGroups?: { title: string; links: ProjectLink[] }[];
   highlights: string[];
-  image?: string;
 };
 
 export type NavigationItem = {

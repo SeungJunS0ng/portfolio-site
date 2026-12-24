@@ -1,8 +1,10 @@
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 1.5rem; }
 .card { display: flex; flex-direction: column; justify-content: flex-start; gap: 0.25rem; padding: 1.5rem; color: var(--gray-900); background: var(--gray-100); border-radius: var(--radius-md); }
 .number { color: var(--gray-500); font: var(--font-small); }
-.card h3 { margin-bottom: 0.5rem; font: var(--font-h3); }
-.badge { display: inline-block; margin-left: 0.5rem; padding: 0.2rem 0.45rem; color: var(--blue-700); background: var(--blue-100); border-radius: var(--radius-sm); vertical-align: middle; font: var(--font-small); }
+.card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.5rem; font: var(--font-h3); }
+.title { display: inline-flex; align-items: center; gap: 0.625rem; word-break: keep-all; }
+.title img { flex: none; object-fit: contain; }
+.badge { padding: 0.2rem 0.45rem; color: var(--blue-700); background: var(--blue-100); border-radius: var(--radius-sm); font: var(--font-small); }
 .card p { color: var(--gray-700); font: var(--font-small); }
 .highlights { margin: 1rem 0; padding-left: 1rem; list-style: disc; color: var(--gray-700); font: var(--font-small); }
 .highlights li + li { margin-top: 0.25rem; }

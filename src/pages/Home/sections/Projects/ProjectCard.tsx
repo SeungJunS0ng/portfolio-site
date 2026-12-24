@@ -10,7 +10,10 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       <div className={styles.number}>0{index + 1}</div>
       <div>
         <h3>
-          {project.title}{" "}
+          <span className={styles.title}>
+            <img src={project.icon} alt="" width="28" height="28" />
+            {project.title}
+          </span>
           {project.badge && (
             <span className={styles.badge}>{project.badge}</span>
           )}

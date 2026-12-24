@@ -13,7 +13,12 @@ export function Experience() {
           <article className={styles.item} key={project.id}>
             <time>{project.period}</time>
             <div>
-              <h3><Link className={styles.projectLink} to={"/#" + project.id}>{project.title}</Link></h3>
+              <h3>
+                <Link className={styles.projectLink} to={"/#" + project.id}>
+                  <img src={project.icon} alt="" width="20" height="20" />
+                  {project.title}
+                </Link>
+              </h3>
               <p>{project.experience}</p>
             </div>
           </article>
