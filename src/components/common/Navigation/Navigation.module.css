@@ -1,6 +1,10 @@
 .list { display: flex; gap: 1.25rem; }
 .list a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; color: var(--gray-500); font: var(--font-nav); transition: color 0.2s; }
 .list a:hover, .list .active { color: var(--blue-700); font: var(--font-nav-strong); }
+@media (720px < width <= 920px) {
+  .list { gap: 0.75rem; }
+  .list a, .list a:hover, .list .active { font-size: 1rem; }
+}
 @media (max-width: 720px) {
   .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 0.5rem; }
   .list a, .list .active { font-size: 1rem; width: 100%; }

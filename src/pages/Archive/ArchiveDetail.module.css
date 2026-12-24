@@ -37,6 +37,10 @@
 .markdown h2 { margin-top: 2em; font-size: 1.32em; line-height: 1.4; font-weight: 700; }
 .markdown table { width: 100%; border-collapse: collapse; font-size: 0.94em; }
 .markdown th, .markdown td { padding: 0.6em; text-align: left; border-bottom: 1px solid var(--gray-300); }
+.markdown th[style*="right"], .markdown td[style*="right"] { white-space: nowrap; }
+@media (max-width: 480px) {
+  .markdown th, .markdown td { padding-inline: 0.25em; }
+}
 .markdown th { background: var(--blue-100); }
 .markdown ol li + li { margin-top: 0.5em; }
 .markdown a { color: var(--blue-700); text-decoration: underline; text-underline-offset: 0.2em; }

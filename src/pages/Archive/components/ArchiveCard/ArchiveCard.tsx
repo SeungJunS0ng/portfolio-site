@@ -1,6 +1,9 @@
 import styles from "./ArchiveCard.module.css";
 import type { ArchivePostSummary, ArchiveStatus } from "../../../../types";
 import { Link } from "react-router-dom";
+import { archivePreview } from "../../../../utils/archivePreview";
+import { findFilePost } from "../../../../data/archive";
+
 type ArchiveCardProps = {
   post: ArchivePostSummary;
   isStatusUpdating: boolean;
@@ -13,6 +16,14 @@ export function ArchiveCard({
   onStatusToggle,
 }: ArchiveCardProps) {
   const isResolved = post.status === "resolved";
+  const isFilePost = Boolean(findFilePost(post.id));
+  const statusClass = `${styles.statusButton} ${isResolved ? styles.resolved : ""}`;
+  const statusLabel = (
+    <>
+      <span className={styles.statusIcon} aria-hidden="true">✓</span>
+      <span>{isResolved ? "해결완료" : "미해결"}</span>
+    </>
+  );
   const createdAt = new Date(post.created_at).toLocaleDateString("ko-KR", {
     year: "numeric",
     month: "2-digit",
@@ -27,13 +38,13 @@ export function ArchiveCard({
           <h2 className={styles.title}>
             <Link to={`/archive/${post.id}`} state={{ backTo: "/archive" }}>{post.title}</Link>
           </h2>
-          <p className={styles.commentCount}>답변 {post.comment_count ?? 0}</p>
+          {!isFilePost && <p className={styles.commentCount}>답변 {post.comment_count ?? 0}</p>}
         </div>
 
         <p className={styles.preview}>
-          {post.excerpt}{" "}
+          {archivePreview(post.excerpt)}{" "}
           <Link className={styles.moreLink} to={`/archive/${post.id}`} state={{ backTo: "/archive" }}>
-            ... 더보기
+            더보기
           </Link>
         </p>
 
@@ -45,18 +56,19 @@ export function ArchiveCard({
           </ul>
         </div>
       </div>
-      <button
-        type="button"
-        className={`${styles.statusButton} ${isResolved ? styles.resolved : ""}`}
-        aria-label={`${isResolved ? "미해결" : "해결완료"} 상태로 변경`}
-        disabled={isStatusUpdating}
-        onClick={() => onStatusToggle(post.id, post.status)}
-      >
-        <span className={styles.statusIcon} aria-hidden="true">
-          ✓
-        </span>
-        <span>{isResolved ? "해결완료" : "미해결"}</span>
-      </button>
+      {isFilePost ? (
+        <span className={statusClass}>{statusLabel}</span>
+      ) : (
+        <button
+          type="button"
+          className={statusClass}
+          aria-label={`${isResolved ? "미해결" : "해결완료"} 상태로 변경`}
+          disabled={isStatusUpdating}
+          onClick={() => onStatusToggle(post.id, post.status)}
+        >
+          {statusLabel}
+        </button>
+      )}
       <time className={styles.createdAt} dateTime={post.created_at}>
         작성일 {createdAt}
       </time>

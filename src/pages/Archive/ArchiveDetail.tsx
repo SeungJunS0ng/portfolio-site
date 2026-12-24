@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useArchiveAction } from "../../hooks/useArchiveAction";
 import { useArchiveComments } from "../../hooks/useArchiveComments";
 import { useArchivePost } from "../../hooks/useArchivePost";
+import { findFilePost } from "../../data/archive";
 import type { ArchiveStatus } from "../../types";
 import { AdminPasswordModal } from "./components/AdminPasswordModal/AdminPasswordModal";
 import { CommentForm } from "./components/CommentForm/CommentForm";
@@ -18,7 +19,8 @@ export function ArchiveDetail() {
   const navigate = useNavigate();
   const fromProject = useLocation().state?.backTo === "/";
   const { data: post, isPending, isError } = useArchivePost(id);
-  const { data: comments = [], isPending: isCommentsPending } = useArchiveComments(id);
+  const isFilePost = Boolean(findFilePost(id));
+  const { data: comments = [], isPending: isCommentsPending } = useArchiveComments(isFilePost ? "" : id);
   const action = useArchiveAction();
   const [adminAction, setAdminAction] = useState<AdminAction | null>(null);
 
@@ -52,11 +54,11 @@ export function ArchiveDetail() {
                   <p className={styles.status}>{post.status === "resolved" ? "해결완료" : "미해결"}</p>
                   <h1>{post.title}</h1>
                 </div>
-                <div className={styles.actions}>
+                {!isFilePost && <div className={styles.actions}>
                   <Link to={`/archive/${post.id}/edit`} state={{ backTo: `/archive/${post.id}` }}>수정</Link>
                   <button type="button" onClick={() => setAdminAction("status")}>상태 변경</button>
                   <button type="button" onClick={() => setAdminAction("delete")}>삭제</button>
-                </div>
+                </div>}
               </div>
               <div className={styles.markdown}>
                 <ReactMarkdown
@@ -78,7 +80,7 @@ export function ArchiveDetail() {
               </footer>
               {backLink}
             </article>
-            <section className={styles.comments}>
+            {!isFilePost && <section className={styles.comments}>
               <h2>답변 {comments.length}</h2>
               <CommentForm
                 isPending={action.isPending}
@@ -86,7 +88,7 @@ export function ArchiveDetail() {
                 onSubmit={(authorName, content, codeLanguage, code, password) => action.mutate({ action: "createComment", postId: post.id, authorName, content, codeLanguage, code, password })}
               />
               {isCommentsPending ? <p>답변을 불러오는 중입니다.</p> : <ul className={styles.commentList}>{comments.map((comment) => <li key={comment.id}><strong>{comment.author_name}</strong><p>{comment.content}</p>{comment.code && <section className={styles.commentCode}><span>{comment.code_language}</span><pre><code>{comment.code}</code></pre></section>}<time dateTime={comment.created_at}>{new Date(comment.created_at).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" })}</time></li>)}</ul>}
-            </section>
+            </section>}
           </>
         )}
       </section>

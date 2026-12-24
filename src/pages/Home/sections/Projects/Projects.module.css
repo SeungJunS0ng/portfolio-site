@@ -6,6 +6,7 @@
 .title img { flex: none; object-fit: contain; }
 .badge { padding: 0.2rem 0.45rem; color: var(--blue-700); background: var(--blue-100); border-radius: var(--radius-sm); font: var(--font-small); }
 .card p { color: var(--gray-700); font: var(--font-small); }
+.card p, .highlights li, .linkGroup a { word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
 .highlights { margin: 1rem 0; padding-left: 1rem; list-style: disc; color: var(--gray-700); font: var(--font-small); }
 .highlights li + li { margin-top: 0.25rem; }
 .stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }

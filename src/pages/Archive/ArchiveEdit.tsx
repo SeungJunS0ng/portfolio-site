@@ -1,5 +1,6 @@
 import { ArchiveBackLink } from "./ArchiveBackLink";
-import { useNavigate, useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { findFilePost } from "../../data/archive";
 import { useArchiveAction } from "../../hooks/useArchiveAction";
 import { useArchivePost } from "../../hooks/useArchivePost";
 import { ArchiveForm } from "./components/ArchiveForm/ArchiveForm";
@@ -10,6 +11,8 @@ export function ArchiveEdit() {
   const navigate = useNavigate();
   const { data: post, isPending, isError } = useArchivePost(id);
   const action = useArchiveAction();
+
+  if (findFilePost(id)) return <Navigate to={`/archive/${id}`} replace />;
 
   return (
     <main className={styles.page}>

@@ -17,6 +17,6 @@ export const skillGroups = [
   },
   {
     category: "웹·모바일",
-    tools: ["TypeScript", "React", "CSS Modules", "Kotlin", "Jetpack Compose", "SwiftUI", "ActivityKit"],
+    tools: ["TypeScript", "React", "CSS Modules", "Kotlin", "Android Automotive OS", "Jetpack Compose", "SwiftUI", "ActivityKit"],
   },
 ];

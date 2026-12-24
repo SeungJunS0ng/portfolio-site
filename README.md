@@ -104,6 +104,8 @@ npx supabase secrets set ARCHIVE_ADMIN_PASSWORD=YOUR_ADMIN_PASSWORD
 4. 게시글·답변 변경이 성공하면 관련 React Query 캐시를 무효화해 최신 데이터로 갱신합니다.
 5. 본문과 코드는 상세 화면에서만 조회해 초기 목록 로딩 부담을 줄입니다.
 
+저장소에서 관리하는 글은 [목록 정보](src/data/archive/index.ts)와 [Markdown 본문](src/data/archive/erp-notification-load.md)으로 나눕니다. 목록에는 공개일 순으로 합치고 본문은 상세 화면을 열 때 불러옵니다. 파일로 발행한 글은 Git에서 수정하며, 관리자 메뉴와 답변 기능은 Supabase 게시글에만 표시됩니다.
+
 ## 스크립트
 
 ```bash

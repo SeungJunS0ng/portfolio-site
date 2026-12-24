@@ -1,4 +1,5 @@
 import { supabase } from "../lib/supabaseClient";
+import { findFilePost } from "../data/archive";
 import type {
   ArchiveComment,
   ArchivePost,
@@ -44,6 +45,12 @@ export async function getArchivePosts(
 export async function getArchivePostById(
   id: string,
 ): Promise<ArchivePost | null> {
+  const file = findFilePost(id);
+  if (file) {
+    const { default: content } = await file.load();
+    return { ...file.summary, content, code_language: "text", code: "" };
+  }
+
   const { data, error } = await supabase
     .from("archive_posts")
     .select("id, title, content, code_language, code, tags, status, created_at")

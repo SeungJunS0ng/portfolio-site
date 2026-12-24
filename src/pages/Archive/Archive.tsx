@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { useArchivePosts } from "../../hooks/useArchivePosts";
+import { mergeArchivePosts } from "../../data/archive";
 import { useUpdateArchivePostStatus } from "../../hooks/useUpdateArchivePostStatus";
 import styles from "./Archive.module.css";
 import { ArchiveCard } from "./components/ArchiveCard/ArchiveCard";
@@ -38,7 +39,7 @@ export function Archive() {
     setStatusTarget({ id: postId, status: currentStatus });
   }
 
-  const posts = data?.pages.flatMap((page) => page.posts) ?? [];
+  const posts = mergeArchivePosts(data?.pages.flatMap((page) => page.posts) ?? [], status);
 
   useEffect(() => {
     const target = loadMoreRef.current;
