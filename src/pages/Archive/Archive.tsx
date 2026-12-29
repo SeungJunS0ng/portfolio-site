@@ -1,17 +1,26 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useArchivePosts } from "../../hooks/useArchivePosts";
 import { mergeArchivePosts } from "../../data/archive";
 import { useUpdateArchivePostStatus } from "../../hooks/useUpdateArchivePostStatus";
+import {
+  findProjectForArchivePost,
+  getArchiveFilterProjects,
+} from "../../utils/archiveProject";
 import styles from "./Archive.module.css";
 import { ArchiveCard } from "./components/ArchiveCard/ArchiveCard";
 import type { ArchiveStatus } from "../../types";
 import { AdminPasswordModal } from "./components/AdminPasswordModal/AdminPasswordModal";
 
+const filterProjects = getArchiveFilterProjects();
+
 export function Archive() {
   const [params, setParams] = useSearchParams();
   const filter = params.get("status");
   const status = filter === "resolved" || filter === "unresolved" ? filter : null;
+  const selectedProjectId = params.get("project");
+  const selectedTag = params.get("tag");
+
   const {
     data,
     isPending,
@@ -28,18 +37,64 @@ export function Archive() {
     status: ArchiveStatus;
   } | null>(null);
 
-  function handleFilterClick(nextStatus: ArchiveStatus) {
+  function updateSearchParam(key: string, value: string | null) {
     const next = new URLSearchParams(params);
-    if (nextStatus === status) next.delete("status");
-    else next.set("status", nextStatus);
+    if (!value) next.delete(key);
+    else next.set(key, value);
     setParams(next, { preventScrollReset: true });
+  }
+
+  function handleFilterClick(nextStatus: ArchiveStatus) {
+    updateSearchParam("status", nextStatus === status ? null : nextStatus);
+  }
+
+  function handleProjectClick(projectId: string | null) {
+    updateSearchParam(
+      "project",
+      projectId === selectedProjectId ? null : projectId,
+    );
+  }
+
+  function handleTagClick(tag: string) {
+    updateSearchParam("tag", tag === selectedTag ? null : tag);
+  }
+
+  function handleResetFilters() {
+    setParams(new URLSearchParams(), { preventScrollReset: true });
   }
 
   function handleStatusToggle(postId: string, currentStatus: ArchiveStatus) {
     setStatusTarget({ id: postId, status: currentStatus });
   }
 
-  const posts = mergeArchivePosts(data?.pages.flatMap((page) => page.posts) ?? [], status);
+  const mergedPosts = useMemo(
+    () => mergeArchivePosts(data?.pages.flatMap((page) => page.posts) ?? [], status),
+    [data, status],
+  );
+
+  const filteredPosts = useMemo(() => {
+    return mergedPosts.filter((post) => {
+      if (selectedProjectId) {
+        const matched = findProjectForArchivePost(post);
+        if (matched?.id !== selectedProjectId) return false;
+      }
+      if (selectedTag) {
+        const hasTag = post.tags.some(
+          (t) => t.toLowerCase() === selectedTag.toLowerCase(),
+        );
+        if (!hasTag) return false;
+      }
+      return true;
+    });
+  }, [mergedPosts, selectedProjectId, selectedTag]);
+
+  const hasClientFilter = Boolean(selectedProjectId || selectedTag);
+
+  useEffect(() => {
+    if (hasClientFilter && hasNextPage && !isFetchingNextPage && !isPending) {
+      void fetchNextPage();
+    }
+  }, [hasClientFilter, hasNextPage, isFetchingNextPage, isPending, fetchNextPage]);
 
   useEffect(() => {
     const target = loadMoreRef.current;
@@ -63,28 +118,70 @@ export function Archive() {
         <div className={styles.titleRow}>
           <h1>개발 기록</h1>
         </div>
+        <p className={styles.subtitle}>
+          배포 이후 발생한 성능 병목, 데이터 정합성, 외부 시스템 예외를 가설·실험·수치로 검증한 백엔드 엔지니어링 기록입니다.
+        </p>
 
-        <div
-          className={styles.filters}
-          role="group"
-          aria-label="해결 상태 필터"
-        >
-          <button
-            type="button"
-            className={`${styles.filterButton} ${status === "resolved" ? styles.selected : ""}`}
-            aria-pressed={status === "resolved"}
-            onClick={() => handleFilterClick("resolved")}
+        <div className={styles.filterPanel}>
+          <div
+            className={styles.filters}
+            role="group"
+            aria-label="프로젝트 필터"
           >
-            해결완료
-          </button>
-          <button
-            type="button"
-            className={`${styles.filterButton} ${status === "unresolved" ? styles.selected : ""}`}
-            aria-pressed={status === "unresolved"}
-            onClick={() => handleFilterClick("unresolved")}
+            <button
+              type="button"
+              className={`${styles.filterButton} ${!selectedProjectId ? styles.selected : ""}`}
+              aria-pressed={!selectedProjectId}
+              onClick={() => handleProjectClick(null)}
+            >
+              전체
+            </button>
+            {filterProjects.map((project) => (
+              <button
+                key={project.id}
+                type="button"
+                className={`${styles.filterButton} ${selectedProjectId === project.id ? styles.selected : ""}`}
+                aria-pressed={selectedProjectId === project.id}
+                onClick={() => handleProjectClick(project.id)}
+              >
+                <img src={project.icon} alt="" width="16" height="16" />
+                {project.title}
+              </button>
+            ))}
+          </div>
+
+          <div
+            className={styles.filters}
+            role="group"
+            aria-label="해결 상태 필터"
           >
-            미해결
-          </button>
+            <button
+              type="button"
+              className={`${styles.filterButton} ${status === "resolved" ? styles.selected : ""}`}
+              aria-pressed={status === "resolved"}
+              onClick={() => handleFilterClick("resolved")}
+            >
+              해결완료
+            </button>
+            <button
+              type="button"
+              className={`${styles.filterButton} ${status === "unresolved" ? styles.selected : ""}`}
+              aria-pressed={status === "unresolved"}
+              onClick={() => handleFilterClick("unresolved")}
+            >
+              미해결
+            </button>
+            {selectedTag && (
+              <button
+                type="button"
+                className={`${styles.filterButton} ${styles.selected} ${styles.tagChip}`}
+                onClick={() => updateSearchParam("tag", null)}
+                aria-label={`${selectedTag} 태그 필터 해제`}
+              >
+                #{selectedTag} <span aria-hidden="true">×</span>
+              </button>
+            )}
+          </div>
         </div>
 
         {isPending && (
@@ -107,21 +204,35 @@ export function Archive() {
 
         {!isPending && !isError && (
           <>
-            {posts.length === 0 ? (
-              <p>
-                {status === null
-                  ? "등록된 글이 없습니다."
-                  : "선택한 상태의 글이 없습니다."}
-              </p>
+            {filteredPosts.length === 0 ? (
+              <div className={styles.emptyState}>
+                <p>
+                  {hasClientFilter || status !== null
+                    ? "선택한 조건에 맞는 글이 없습니다."
+                    : "등록된 글이 없습니다."}
+                </p>
+                {(hasClientFilter || status !== null) && (
+                  <button
+                    type="button"
+                    className={styles.resetButton}
+                    onClick={handleResetFilters}
+                  >
+                    필터 초기화
+                  </button>
+                )}
+              </div>
             ) : (
               <>
                 <ul className={styles.list}>
-                  {posts.map((post) => (
+                  {filteredPosts.map((post) => (
                     <li key={post.id}>
                       <ArchiveCard
                         post={post}
+                        project={findProjectForArchivePost(post)}
+                        activeTag={selectedTag}
                         isStatusUpdating={updateStatus.isPending}
                         onStatusToggle={handleStatusToggle}
+                        onTagClick={handleTagClick}
                       />
                     </li>
                   ))}

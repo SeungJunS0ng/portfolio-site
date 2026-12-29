@@ -1,19 +1,25 @@
 import styles from "./ArchiveCard.module.css";
-import type { ArchivePostSummary, ArchiveStatus } from "../../../../types";
+import type { ArchivePostSummary, ArchiveStatus, Project } from "../../../../types";
 import { Link } from "react-router-dom";
 import { archivePreview } from "../../../../utils/archivePreview";
 import { findFilePost } from "../../../../data/archive";
 
 type ArchiveCardProps = {
   post: ArchivePostSummary;
+  project?: Project | null;
+  activeTag?: string | null;
   isStatusUpdating: boolean;
   onStatusToggle: (postId: string, status: ArchiveStatus) => void;
+  onTagClick?: (tag: string) => void;
 };
 
 export function ArchiveCard({
   post,
+  project,
+  activeTag,
   isStatusUpdating,
   onStatusToggle,
+  onTagClick,
 }: ArchiveCardProps) {
   const isResolved = post.status === "resolved";
   const isFilePost = Boolean(findFilePost(post.id));
@@ -35,6 +41,12 @@ export function ArchiveCard({
     <article className={styles.card}>
       <div className={styles.body}>
         <div className={styles.header}>
+          {project && (
+            <Link className={styles.projectPill} to={`/#${project.id}`}>
+              <img src={project.icon} alt="" width="14" height="14" />
+              <span>{project.title}</span>
+            </Link>
+          )}
           <h2 className={styles.title}>
             <Link to={`/archive/${post.id}`} state={{ backTo: "/archive" }}>{post.title}</Link>
           </h2>
@@ -50,9 +62,24 @@ export function ArchiveCard({
 
         <div className={styles.footer}>
           <ul className={styles.tags}>
-            {post.tags.map((tag) => (
-              <li key={tag}>#{tag}</li>
-            ))}
+            {post.tags.map((tag) => {
+              const isSelected = activeTag?.toLowerCase() === tag.toLowerCase();
+              return (
+                <li key={tag}>
+                  {onTagClick ? (
+                    <button
+                      type="button"
+                      className={`${styles.tagButton} ${isSelected ? styles.tagSelected : ""}`}
+                      onClick={() => onTagClick(tag)}
+                    >
+                      #{tag}
+                    </button>
+                  ) : (
+                    <span>#{tag}</span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

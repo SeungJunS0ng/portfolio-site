@@ -1,0 +1,191 @@
+.wrapper {
+  max-width: 72ch;
+  margin: 2.25rem auto 0;
+  padding: 1.5rem;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  background: var(--blue-50);
+}
+
+.header {
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow {
+  color: var(--blue-700);
+  font: var(--font-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.header h2 {
+  margin-top: 0.25rem;
+  font: var(--font-h3);
+  color: var(--gray-900);
+}
+
+.flowGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+
+.flowCard {
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--gray-0);
+  border: 1px solid var(--gray-300);
+}
+
+.beforeCard {
+  border-top: 3px solid var(--gray-500);
+}
+
+.afterCard {
+  border-top: 3px solid var(--blue-700);
+}
+
+.flowBadge {
+  display: inline-block;
+  margin-bottom: 0.625rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--gray-100);
+  color: var(--gray-700);
+  font: var(--font-small);
+  font-weight: 700;
+}
+
+.afterBadge {
+  background: var(--blue-100);
+  color: var(--blue-900);
+}
+
+.flowSteps {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.1rem;
+  list-style: decimal;
+  color: var(--gray-700);
+  font: var(--font-small);
+  word-break: keep-all;
+}
+
+.flowSteps strong {
+  color: var(--gray-900);
+}
+
+.highlightBad {
+  color: var(--gray-900);
+}
+
+.highlightGood {
+  color: var(--blue-900);
+}
+
+.chart {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.125rem;
+  border-radius: var(--radius-sm);
+  background: var(--gray-0);
+  border: 1px solid var(--gray-300);
+}
+
+.metricRow + .metricRow {
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--gray-100);
+}
+
+.metricHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.metricHead strong {
+  display: block;
+  color: var(--gray-900);
+  font: var(--font-small);
+  font-weight: 700;
+}
+
+.metricContext {
+  display: block;
+  color: var(--gray-500);
+  font-size: 0.78rem;
+}
+
+.deltaBadge {
+  flex: none;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--blue-100);
+  color: var(--blue-900);
+  font: var(--font-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.barGroup {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.barLine {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) 4.25rem;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.barTag {
+  color: var(--gray-700);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.track {
+  height: 0.625rem;
+  border-radius: var(--radius-pill);
+  background: var(--gray-100);
+  overflow: hidden;
+}
+
+.barBefore {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--gray-300);
+}
+
+.barAfter {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--blue-700);
+}
+
+.barValue {
+  text-align: right;
+  color: var(--gray-700);
+  font: var(--font-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.afterValue {
+  color: var(--blue-900);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .wrapper {
+    padding: 1.125rem;
+  }
+
+  .flowGrid {
+    grid-template-columns: 1fr;
+  }
+}
