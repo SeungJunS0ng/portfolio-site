@@ -13,7 +13,7 @@ export type AwardActivity = {
   organization: string;
   date: string;
   description: string;
-  projectId?: string;
+  href?: string;
 };
 
 type ProjectLink = { title: string; url: string };

@@ -28,10 +28,10 @@ export function Experience() {
                     {entry.category}
                   </span>
                   <h3>
-                    {entry.projectId ? (
+                    {entry.href ? (
                       <Link
                         className={styles.projectLink}
-                        to={"/#" + entry.projectId}
+                        to={entry.href}
                       >
                         {entry.title}
                       </Link>
