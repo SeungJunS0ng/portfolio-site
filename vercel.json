@@ -7,14 +7,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
-          "value": "portfolio-site-seungjun1.vercel.app"
+          "value": "portfolio-site-ten-lac-84.vercel.app"
         }
       ],
-      "destination": "https://portfolio-site-ten-lac-84.vercel.app/:path*",
+      "destination": "https://portfolio-site-seungjun1.vercel.app/$1",
       "permanent": true
     }
   ],
