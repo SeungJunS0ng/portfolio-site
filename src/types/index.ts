@@ -5,6 +5,17 @@ export type Certification = {
   isPlaceholder?: boolean;
 };
 
+export type AwardActivity = {
+  id: string;
+  category: "수상" | "대외활동";
+  title: string;
+  subtitle?: string;
+  organization: string;
+  date: string;
+  description: string;
+  projectId?: string;
+};
+
 type ProjectLink = { title: string; url: string };
 
 export type Project = {
@@ -12,6 +23,7 @@ export type Project = {
   title: string;
   icon: string;
   badge?: string;
+  award?: string;
   description: string;
   period: string;
   experience: string;

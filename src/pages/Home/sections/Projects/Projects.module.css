@@ -5,6 +5,7 @@
 .title { display: inline-flex; align-items: center; gap: 0.625rem; word-break: keep-all; }
 .title img { flex: none; object-fit: contain; }
 .badge { padding: 0.2rem 0.45rem; color: var(--blue-700); background: var(--blue-100); border-radius: var(--radius-sm); font: var(--font-small); }
+.awardBadge { padding: 0.2rem 0.45rem; color: #7a5200; background: var(--yellow-50); border: 1px solid var(--yellow-200); border-radius: var(--radius-sm); font: var(--font-small); font-weight: 700; }
 .card p { color: var(--gray-700); font: var(--font-small); }
 .card p, .highlights li, .linkGroup a { word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
 .highlights { margin: 1rem 0; padding-left: 1rem; list-style: disc; color: var(--gray-700); font: var(--font-small); }

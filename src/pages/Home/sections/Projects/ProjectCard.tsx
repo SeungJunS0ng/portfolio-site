@@ -17,6 +17,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           {project.badge && (
             <span className={styles.badge}>{project.badge}</span>
           )}
+          {project.award && (
+            <span className={styles.awardBadge}>{project.award}</span>
+          )}
         </h3>
         <p>{project.description}</p>
         <ul className={styles.highlights}>

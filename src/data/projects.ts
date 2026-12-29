@@ -12,8 +12,9 @@ export const projects: Project[] = [
     title: "현대파츠 ERP",
     icon: hyundaiPartsIcon,
     badge: "Backend · Infra",
+    award: "우수 프로젝트 표창",
     description: "본사와 지점이 부품 가격과 재고를 확인하고 주문부터 입출고까지 관리하는 자동차 부품 ERP입니다.",
-    period: "2026. 11 — 현재",
+    period: "2026. 11 — 2026. 12",
     experience: "5인 팀에서 부품 관리와 직원 알림 서비스를 개발했습니다. AWS에 공용 개발 환경을 구축하고 Jenkins로 6개 서비스의 블루·그린 배포와 롤백 절차를 통일했습니다.",
     stack: ["Java", "Spring Boot", "PostgreSQL", "SSE", "Jenkins", "AWS EC2", "k6"],
     linkGroups: [
