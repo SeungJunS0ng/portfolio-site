@@ -27,8 +27,8 @@ const metrics: MetricBar[] = [
     delta: "-58.2%",
   },
   {
-    label: "최대 동시 목록 조회 (중앙값)",
-    context: "로컬 40명 동시 알림 수신 재현",
+    label: "최대 동시 목록 조회 수 (중앙값)",
+    context: "로컬 40명 동시 알림 수신 재현 · DB 커넥션 최대 6개 유지",
     beforeLabel: "40건",
     afterLabel: "8건",
     afterPercent: 20,
@@ -67,7 +67,7 @@ export function ErpNotificationVisuals() {
           <ol className={styles.flowSteps}>
             <li>입고 알림 1건 저장 (클라이언트 수정 없음)</li>
             <li>
-              서버에서 <strong>4명씩 10ms 간격</strong>으로 SSE 분산 예약 (최대 +90ms)
+              서버에서 <strong>4명씩 10ms 간격 · 총 10개 그룹</strong>으로 SSE 분산 예약 (최대 +90ms)
             </li>
             <li>최대 동시 조회 중앙값 <strong>40건 → 8건</strong>으로 완화</li>
             <li className={styles.highlightGood}>
