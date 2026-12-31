@@ -1,7 +1,7 @@
 import { ArchiveBackLink } from "./ArchiveBackLink";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import { useArchiveAction } from "../../hooks/useArchiveAction";
 import { useArchiveComments } from "../../hooks/useArchiveComments";
@@ -20,6 +20,8 @@ export function ArchiveDetail() {
   const { id = "" } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const fromProject = useLocation().state?.backTo === "/";
+  const [params] = useSearchParams();
+  const isAdmin = params.get("admin") === "1";
   const { data: post, isPending, isError } = useArchivePost(id);
   const isFilePost = Boolean(findFilePost(id));
   const { data: comments = [], isPending: isCommentsPending } = useArchiveComments(isFilePost ? "" : id);
@@ -65,8 +67,8 @@ export function ArchiveDetail() {
                   </div>
                   <h1>{post.title}</h1>
                 </div>
-                {!isFilePost && <div className={styles.actions}>
-                  <Link to={`/archive/${post.id}/edit`} state={{ backTo: `/archive/${post.id}` }}>수정</Link>
+                {!isFilePost && isAdmin && <div className={styles.actions}>
+                  <Link to={`/archive/${post.id}/edit`} state={{ backTo: `/archive/${post.id}?admin=1` }}>수정</Link>
                   <button type="button" onClick={() => setAdminAction("status")}>상태 변경</button>
                   <button type="button" onClick={() => setAdminAction("delete")}>삭제</button>
                 </div>}
