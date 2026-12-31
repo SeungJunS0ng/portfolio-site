@@ -20,6 +20,7 @@ export function Archive() {
   const status = filter === "resolved" || filter === "unresolved" ? filter : null;
   const selectedProjectId = params.get("project");
   const selectedTag = params.get("tag");
+  const isAdmin = params.get("admin") === "1";
 
   const {
     data,
@@ -60,7 +61,9 @@ export function Archive() {
   }
 
   function handleResetFilters() {
-    setParams(new URLSearchParams(), { preventScrollReset: true });
+    const next = new URLSearchParams();
+    if (isAdmin) next.set("admin", "1");
+    setParams(next, { preventScrollReset: true });
   }
 
   function handleStatusToggle(postId: string, currentStatus: ArchiveStatus) {
@@ -230,6 +233,7 @@ export function Archive() {
                         post={post}
                         project={findProjectForArchivePost(post)}
                         activeTag={selectedTag}
+                        isAdmin={isAdmin}
                         isStatusUpdating={updateStatus.isPending}
                         onStatusToggle={handleStatusToggle}
                         onTagClick={handleTagClick}
@@ -271,7 +275,9 @@ export function Archive() {
         )}
         <footer className={styles.archiveFooter}>
           <Link to="/">홈으로 돌아가기</Link>
-          <Link to="/archive/new" state={{ backTo: "/archive" }}>새 글 작성</Link>
+          {isAdmin && (
+            <Link to="/archive/new" state={{ backTo: "/archive?admin=1" }}>새 글 작성</Link>
+          )}
         </footer>
       </section>
     </main>

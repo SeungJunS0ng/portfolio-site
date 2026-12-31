@@ -14,7 +14,7 @@ export const projects: Project[] = [
     badge: "Backend · Infra",
     award: "우수 프로젝트 표창",
     description: "본사와 지점이 부품 가격과 재고를 확인하고 주문부터 입출고까지 관리하는 자동차 부품 ERP입니다.",
-    period: "2026. 11 — 2026. 12",
+    period: "2026.11 — 2026.12",
     experience: "5인 팀에서 부품 관리와 직원 알림 서비스를 개발했습니다. AWS에 공용 개발 환경을 구축하고 Jenkins로 6개 서비스의 블루·그린 배포와 롤백 절차를 통일했습니다.",
     stack: ["Java", "Spring Boot", "PostgreSQL", "SSE", "Jenkins", "AWS EC2", "k6"],
     linkGroups: [
@@ -49,10 +49,14 @@ export const projects: Project[] = [
     icon: majungIcon,
     badge: "Backend · 차량 앱 · iOS",
     description: "차로 데리러 갈 때, 기다리는 사람은 휴대폰에서 차의 위치와 도착 예정 시간을 보고 운전자는 내비 화면에서 상대가 출발할 준비를 마쳤는지 확인할 수 있습니다.",
-    period: "2026. 10 — 2026. 11",
+    period: "2026.10 — 2026.11",
     experience: "Android Automotive OS 기반 차량 앱과 Spring Boot 백엔드를 개발했습니다. GCP 배포와 데이터베이스 백업·복원 검증을 맡았고, 이후 SwiftUI로 탑승자용 iOS 앱을 만들었습니다.",
     stack: ["Kotlin", "Android Automotive OS", "Spring Boot", "PostgreSQL", "SSE", "SwiftUI", "ActivityKit"],
     linkGroups: [
+      {
+        title: "서비스",
+        links: [{ title: "라이브 데모", url: "https://majung.cloud" }],
+      },
       {
         title: "코드와 시연",
         links: [
@@ -84,10 +88,14 @@ export const projects: Project[] = [
     icon: fleafleaIcon,
     badge: "Backend",
     description: "친구를 링크로 초대해 서로 물건을 사고팔거나 빌려주는 장터입니다.",
-    period: "2026. 09 — 2026. 11",
+    period: "2026.09 — 2026.11",
     experience: "장터와 거래 도감, 상품 댓글 API와 일대일 채팅을 개발했습니다. GCP에서 블루·그린 배포와 데이터베이스 백업·복원을 자동화했습니다.",
     stack: ["Java", "Spring Boot", "JPA", "QueryDSL", "PostgreSQL", "Redis", "WebSocket", "k6", "AWS", "GCP"],
     linkGroups: [
+      {
+        title: "서비스",
+        links: [{ title: "라이브 데모", url: "https://fleaflea.app" }],
+      },
       {
         title: "코드",
         links: [
@@ -117,7 +125,7 @@ export const projects: Project[] = [
     icon: monitoringIcon,
     badge: "Backend",
     description: "여러 산업 장비의 작동 상태와 센서 측정값을 한 화면에서 확인하는 서비스입니다.",
-    period: "2026. 03 — 2026. 06",
+    period: "2026.03 — 2026.06",
     experience: "장비와 센서를 등록하고 측정값을 수집하는 서버를 개발해 배포했습니다. 장비 검색과 최신 상태 조회 API를 만들고 위젯에 장비와 센서를 연결하는 구조를 정리했습니다.",
     stack: ["Java", "Spring Boot", "JPA", "PostgreSQL", "Redis", "MQTT", "WebSocket", "MCP"],
     linkGroups: [
@@ -142,7 +150,7 @@ export const projects: Project[] = [
     icon: batteryIcon,
     badge: "Android",
     description: "기기에서 측정한 데이터로 배터리의 건강 상태를 확인하는 앱입니다.",
-    period: "2026. 03 — 2026. 06",
+    period: "2026.03 — 2026.06",
     experience: "안드로이드 앱에서 배터리 측정값을 수집해 서버로 보내는 기능과 진단 결과 화면을 개발했습니다.",
     stack: ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "AWS IoT MQTT"],
     linkGroups: [

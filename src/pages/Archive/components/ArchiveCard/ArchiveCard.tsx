@@ -8,6 +8,7 @@ type ArchiveCardProps = {
   post: ArchivePostSummary;
   project?: Project | null;
   activeTag?: string | null;
+  isAdmin?: boolean;
   isStatusUpdating: boolean;
   onStatusToggle: (postId: string, status: ArchiveStatus) => void;
   onTagClick?: (tag: string) => void;
@@ -17,6 +18,7 @@ export function ArchiveCard({
   post,
   project,
   activeTag,
+  isAdmin = false,
   isStatusUpdating,
   onStatusToggle,
   onTagClick,
@@ -83,7 +85,7 @@ export function ArchiveCard({
           </ul>
         </div>
       </div>
-      {isFilePost ? (
+      {isFilePost || !isAdmin ? (
         <span className={statusClass}>{statusLabel}</span>
       ) : (
         <button

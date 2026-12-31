@@ -9,7 +9,7 @@ export const skillGroups = [
   },
   {
     category: "배포·운영",
-    tools: ["Docker Compose", "Jenkins", "GitHub Actions", "Nginx", "AWS EC2", "Amazon RDS", "Amazon ECR", "GCP"],
+    tools: ["Docker Compose", "Jenkins", "GitHub Actions", "Nginx", "AWS EC2", "Amazon RDS", "Amazon ECR", "GCP", "Supabase"],
   },
   {
     category: "성능 검증·모니터링",
