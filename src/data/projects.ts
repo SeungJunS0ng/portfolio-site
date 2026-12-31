@@ -5,6 +5,7 @@ import majungIcon from "../assets/icons/majung.svg";
 import fleafleaIcon from "../assets/icons/fleaflea.png";
 import monitoringIcon from "../assets/icons/monitoring.svg";
 import batteryIcon from "../assets/icons/battery-insight.png";
+import archiveIcon from "../assets/icons/archive.svg";
 
 export const projects: Project[] = [
   {
@@ -41,6 +42,37 @@ export const projects: Project[] = [
       "입고 알림을 한 번 보내면 직원 40명의 화면에서 동시에 알림 목록을 다시 불러왔습니다. 조회가 몰리지 않도록 화면 갱신 신호를 4명씩 10ms 간격으로 나눠 보냈습니다.",
       "AWS에서 250명이 동시에 접속했을 때 알림 목록 API 응답 시간(p95)이 77.56ms에서 32.39ms로 58.2% 줄었습니다.",
       "알림 전송에 실패하면 자동으로 다시 보내고, 같은 직원의 알림함에는 한 번만 저장되도록 했습니다.",
+    ],
+  },
+  {
+    id: "portfolio-archive",
+    title: "웹 포트폴리오 · 기술 블로그 Archive",
+    icon: archiveIcon,
+    badge: "Frontend · 블로그 플랫폼",
+    award: "우수 프로젝트 표창",
+    description: "프로젝트 소개와 개발 기록을 한곳에서 볼 수 있는 웹 포트폴리오·기술 블로그입니다. 공식 과제명 ‘블로그 플랫폼 구축 프로젝트’로 팀 앵무포폴단에서 제작했습니다.",
+    period: "2026.12",
+    experience: "React·TypeScript로 포트폴리오와 개발 기록 아카이브를 구현하고, Supabase(PostgreSQL·Edge Functions)로 글 데이터를 관리했습니다. Vercel에 배포해 운영 중입니다.",
+    stack: ["React", "TypeScript", "Supabase", "PostgreSQL", "Vercel"],
+    linkGroups: [
+      {
+        title: "서비스",
+        links: [
+          { title: "라이브 데모", url: "https://portfolio-site-seungjun1.vercel.app" },
+          { title: "아카이브", url: "/archive" },
+        ],
+      },
+      {
+        title: "코드",
+        links: [
+          { title: "GitHub 저장소", url: "https://github.com/SeungJunS0ng/portfolio-site" },
+        ],
+      },
+    ],
+    highlights: [
+      "프로젝트별 트러블슈팅과 성능 검증 기록을 Archive에 글로 남겨, 포트폴리오 카드에서 관련 기록으로 바로 이동할 수 있게 했습니다.",
+      "Supabase PostgreSQL에 아카이브 글을 저장하고 Edge Functions로 조회·관리 기능을 처리했습니다.",
+      "현대오토에버 웹&앱 개발 스쿨 4기에서 우수 프로젝트 표창을 받았습니다 (2026.12.29).",
     ],
   },
   {
